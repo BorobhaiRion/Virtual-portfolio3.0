@@ -246,13 +246,51 @@
     }
 
     function initPopups() {
+        var popup = document.getElementById('abstract-popup');
+        if (!popup) return;
+
+        var body = popup.querySelector('.abstract-popup-body');
+        var closeBtn = popup.querySelector('.abstract-popup-close');
+        var lastFocused = null;
+
+        function openAbstract(src, trigger) {
+            lastFocused = trigger || document.activeElement;
+            if (body) body.textContent = 'Loading…';
+            popup.classList.add('is-open');
+            popup.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            if (closeBtn) closeBtn.focus();
+
+            if (window.fetch) {
+                window.fetch(src).then(function (res) {
+                    if (!res.ok) throw new Error('fetch failed');
+                    return res.text();
+                }).then(function (text) {
+                    if (body) body.textContent = text;
+                }).catch(function () {
+                    if (body) body.textContent = 'Could not load the abstract.';
+                });
+            }
+        }
+
+        function close() {
+            popup.classList.remove('is-open');
+            popup.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (lastFocused && lastFocused.focus) lastFocused.focus();
+        }
+
         Array.prototype.forEach.call(document.querySelectorAll('[data-popup-src]'), function (trigger) {
             trigger.addEventListener('click', function (event) {
                 event.preventDefault();
-                var src = trigger.getAttribute('data-popup-src');
-                var name = trigger.getAttribute('data-popup-name') || '_blank';
-                window.open(src, name, 'popup=yes,width=760,height=640,noopener');
+                openAbstract(trigger.getAttribute('data-popup-src'), trigger);
             });
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        popup.addEventListener('click', close);
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && popup.classList.contains('is-open')) close();
         });
     }
 
