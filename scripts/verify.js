@@ -46,13 +46,13 @@ const EXPECTED = {
             'Zengg Cafe',
             'Solvio Ai Hackathon',
             'Experience',
-            'Intern – Software Developer',
+            'Junior Software Engineer',
             'IEEE AIUB Student Branch',
             'Download CV'
         ],
         contains: [
             '/assets/R1.jpg',
-            '/Md_Foize_Khan_Rion_CV.docx',
+            '/Md_Foize_Khan_Rion_CV.pdf',
             'mailto:rion801@gmail.com',
             'https://www.linkedin.com/in/rionkhan801/',
             'https://borobhairion.github.io/Unicircle/',
@@ -67,7 +67,7 @@ const EXPECTED = {
             'Professional Summary',
             'CGPA 3.58 / 4.00',
             'Education',
-            'BSc in Computer Science & Engineering',
+            'Bachelor of Science in Computer Science & Engineering',
             'American International University-Bangladesh',
             'Hamidpur Al-Hera College',
             'Jashore Zilla School',
@@ -87,7 +87,7 @@ const EXPECTED = {
             'Fluent in Bangla and English',
             'See professional references'
         ],
-        contains: ['/Md_Foize_Khan_Rion_CV.docx']
+        contains: ['/Md_Foize_Khan_Rion_CV.pdf']
     },
     '/works.html': {
         h1: 1,
@@ -120,14 +120,14 @@ const EXPECTED = {
         texts: [
             'Experience',
             'Professional Experience',
-            'Intern – Software Developer',
-            'Sep 3, 2026 — Dec 3, 2026',
+            'Junior Software Engineer',
+            'Sep 2026 — Dec 2026',
             'Suvastu Properties Ltd.',
-            'Volunteer & Lead Photojournalist',
+            'Lead Photojournalist (Volunteer)',
             'IEEE AIUB Student Branch',
             'AIUB Photography Club',
             'Education',
-            'BSc in Computer Science & Engineering',
+            'Bachelor of Science in Computer Science & Engineering',
             'References',
             'Nadim Shahriar',
             'Sirajum Munira Shifat',
@@ -140,7 +140,7 @@ const EXPECTED = {
             'mailto:munirasirajum@aiub.edu',
             'mailto:hrd@suvastu.com',
             'data-lightbox-src',
-            '/Md_Foize_Khan_Rion_CV.docx'
+            '/Md_Foize_Khan_Rion_CV.pdf'
         ]
     },
     '/linefollower.html': {

@@ -16,7 +16,7 @@
         { label: 'Go to Experience', hint: '/experience.html', run: function () { go('/experience.html'); } },
         { label: 'Go to References', hint: '/experience.html#references', run: function () { go('/experience.html#references'); } },
         { label: 'Go to Arduino Line Follower Robot', hint: '/linefollower.html', run: function () { go('/linefollower.html'); } },
-        { label: 'Download CV', hint: 'document', run: function () { go('/Md_Foize_Khan_Rion_CV.docx'); } },
+        { label: 'Download CV', hint: 'document', run: function () { go('/Md_Foize_Khan_Rion_CV.pdf'); } },
         { label: 'Copy email address', hint: EMAIL, run: copyEmail },
         { label: 'Toggle theme (light / dark)', hint: 'Ctrl+Shift+L', run: toggleTheme },
         { label: 'Open GitHub profile', hint: 'external', run: function () { openExternal('https://github.com/BorobhaiRion'); } },

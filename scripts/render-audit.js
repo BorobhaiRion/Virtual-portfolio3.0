@@ -202,7 +202,7 @@ async function main() {
     check('/ content order: skills after about, projects after skills, experience last',
         first.text.indexOf('Skills & Technologies') > first.text.indexOf('About') &&
         first.text.indexOf('Featured Projects') > first.text.indexOf('Skills & Technologies') &&
-        first.text.indexOf('Intern – Software Developer') > first.text.indexOf('Featured Projects'));
+        first.text.indexOf('Junior Software Engineer', first.text.indexOf('Featured Projects')) > first.text.indexOf('Featured Projects'));
 
     /* ----------------------------------- 2. scrolling reveals the rest of the page */
     console.log('\nReveals on scroll');

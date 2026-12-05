@@ -1,12 +1,12 @@
 <%# "Download CV" call to action at the foot of a page.
-     Pass a `heading` (and optionally a `note`). The DOCX is served straight
+     Pass a `heading` (and optionally a `note`). The PDF is served straight
      out of public/, so the same link works on the dev server and in dist/. %>
 <div class="cv-cta reveal" aria-labelledby="cv-heading">
     <div class="cv-cta-text">
         <h2 id="cv-heading"><%= typeof heading !== 'undefined' ? heading : 'Want the full CV?' %></h2>
         <p><%= typeof note !== 'undefined' ? note : 'Education, experience, skills and references in one file.' %></p>
     </div>
-    <a class="btn btn-primary" href="/Md_Foize_Khan_Rion_CV.docx" download="Md_Foize_Khan_Rion_CV.docx">
+    <a class="btn btn-primary" href="/Md_Foize_Khan_Rion_CV.pdf" download="Md_Foize_Khan_Rion_CV.pdf">
         <%- await include('icon', { name: 'download' }) %>
         <span>Download CV</span>
     </a>
