@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="Unified student ecosystem">
+  <rect width="240" height="120" fill="#f4f4f5"/>
+  <circle cx="120" cy="60" r="34" fill="none" stroke="#a1a1aa" stroke-width="3" stroke-dasharray="4 5"/>
+  <circle cx="120" cy="60" r="12" fill="#e4e4e7" stroke="#52525b" stroke-width="3"/>
+  <circle cx="120" cy="22" r="8" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <circle cx="153" cy="41" r="8" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <circle cx="153" cy="79" r="8" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <circle cx="120" cy="98" r="8" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <circle cx="87" cy="79" r="8" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <circle cx="87" cy="41" r="8" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <rect x="30" y="48" width="20" height="20" rx="4" fill="#e4e4e7" stroke="#71717a" stroke-width="3"/>
+  <path d="M34 54 h12" stroke="#71717a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="190" y="48" width="20" height="20" rx="4" fill="#e4e4e7" stroke="#71717a" stroke-width="3"/>
+  <path d="M194 58 h12" stroke="#71717a" stroke-width="3" stroke-linecap="round"/>
+</svg>

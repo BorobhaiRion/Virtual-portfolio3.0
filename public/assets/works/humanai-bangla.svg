@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="Bangla text classification dataset">
+  <rect width="240" height="120" fill="#f4f4f5"/>
+  <path d="M44 30 h112 a10 10 0 0 1 10 10 v36 a10 10 0 0 1 -10 10 H96 l-14 14 v-14 H44 a10 10 0 0 1 -10 -10 V40 a10 10 0 0 1 10 -10 Z" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <line x1="58" y1="48" x2="130" y2="48" stroke="#a1a1aa" stroke-width="4" stroke-linecap="round"/>
+  <line x1="58" y1="62" x2="142" y2="62" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="58" y1="76" x2="112" y2="76" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
+  <rect x="150" y="78" width="34" height="16" rx="8" fill="#e4e4e7" stroke="#71717a" stroke-width="3"/>
+  <rect x="186" y="78" width="30" height="16" rx="8" fill="#e4e4e7" stroke="#71717a" stroke-width="3"/>
+  <text x="167" y="90" font-family="monospace" font-size="9" text-anchor="middle" fill="#52525b">human</text>
+  <text x="201" y="90" font-family="monospace" font-size="9" text-anchor="middle" fill="#52525b">AI</text>
+</svg>

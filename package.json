@@ -1,5 +1,5 @@
 {
-  "name": "virtual-portfolio3.0",
+  "name": "portfolio",
   "version": "1.0.0",
   "description": "This is where i experiment on making my own portfolio website.",
   "main": "server.js",
@@ -16,18 +16,10 @@
     "verify:all": "node scripts/verify.js && node scripts/render-audit.js",
     "test": "node scripts/verify.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/BorobhaiRion/Virtual-portfolio3.0.git"
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/BorobhaiRion/Virtual-portfolio3.0/issues"
-  },
-  "homepage": "https://github.com/BorobhaiRion/Virtual-portfolio3.0#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "tailwindcss": "^4.1.11"

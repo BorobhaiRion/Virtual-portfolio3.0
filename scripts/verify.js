@@ -44,7 +44,7 @@ const EXPECTED = {
             'Featured Projects',
             'UniCircle',
             'Zengg Cafe',
-            'AquaAlert',
+            'Solvio Ai Hackathon',
             'Experience',
             'Intern – Software Developer',
             'IEEE AIUB Student Branch',
@@ -56,7 +56,7 @@ const EXPECTED = {
             'mailto:rion801@gmail.com',
             'https://www.linkedin.com/in/rionkhan801/',
             'https://borobhairion.github.io/Unicircle/',
-            'https://github.com/BorobhaiRion/AquAlert'
+            '/solvio.html'
         ]
     },
     '/about.html': {
@@ -95,24 +95,24 @@ const EXPECTED = {
         texts: [
             'My Works',
             'Projects',
-            'UniCircle',
-            'AquaAlert',
-            'Zengg Cafe',
-            'Webtech Group 4',
             'Photons',
+            'Zengg Cafe',
+            'UniCircle',
+            'Solvio Ai Hackathon',
+            'Webtech Group 4',
             'Beginner Warrior',
             'Arduino Line Follower Robot',
-            'Virtual Portfolio 3.0',
             'Arduino Autonomous System',
             'HumanAI-Bangla',
             'Bangla E-Commerce Review Sentiment'
         ],
         contains: [
             'https://borobhairion.github.io/Unicircle/',
-            'https://github.com/BorobhaiRion/AquAlert',
             'https://zenggcafe.netlify.app',
             'https://github.com/BorobhaiRion/Webtech-Group-4',
-            '/linefollower.html'
+            '/linefollower.html',
+            '/solvio.html',
+            '/solvio.jpg'
         ]
     },
     '/experience.html': {
@@ -133,7 +133,7 @@ const EXPECTED = {
             'Nadim Shahriar',
             'Sirajum Munira Shifat',
             'Md. Rashedul Hossain',
-            'Referral Letter'
+            'Reference letter'
         ],
         contains: [
             '/suvasstu%20intern%20-ref%20.jpeg',
@@ -169,6 +169,24 @@ const EXPECTED = {
         ],
         contains: ['/assets/projects/line-follower.jpeg']
     },
+    '/solvio.html': {
+        h1: 1,
+        title: 'Solvio Ai Hackathon — Md Foize Khan Rion',
+        texts: [
+            'Solvio Ai Hackathon',
+            'Project Overview',
+            'AquaAlert',
+            '2nd round',
+            'View project',
+            'GitHub repository',
+            'Live project'
+        ],
+        contains: [
+            '/solvio.jpg',
+            'https://github.com/BorobhaiRion/AquAlert',
+            'https://borobhairion.github.io/AquAlert/'
+        ]
+    },
     '/404.html': {
         h1: 1,
         title: '404 Not Found',
@@ -196,6 +214,7 @@ const PAGE_ALIASES = {
     '/works': '/works.html',
     '/experience': '/experience.html',
     '/linefollower': '/linefollower.html',
+    '/solvio': '/solvio.html',
     '/loading': '/loading.html'
 };
 

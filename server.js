@@ -31,5 +31,5 @@ registerRoutes(app);
 const port = process.env.PORT || 3000;
 
 app.listen(port, function () {
-    console.log('Virtual-portfolio3.0 dev server: http://localhost:' + port + '/');
+    console.log('Portfolio dev server: http://localhost:' + port + '/');
 });

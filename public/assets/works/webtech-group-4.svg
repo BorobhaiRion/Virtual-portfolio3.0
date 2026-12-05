@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="E-commerce website">
+  <rect width="240" height="120" fill="#f4f4f5"/>
+  <path d="M72 48 h56 l-4 50 a6 6 0 0 1 -6 5 H82 a6 6 0 0 1 -6 -5 Z" fill="#e4e4e7" stroke="#52525b" stroke-width="3"/>
+  <path d="M88 48 v-8 a12 12 0 0 1 24 0 v8" stroke="#52525b" stroke-width="3" fill="none"/>
+  <path d="M150 40 h40 l14 14 -14 14 h-40 a4 4 0 0 1 -4 -4 V44 a4 4 0 0 1 4 -4 Z" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <circle cx="158" cy="54" r="3" fill="#71717a"/>
+  <line x1="164" y1="62" x2="182" y2="46" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+  <rect x="150" y="78" width="44" height="8" rx="3" fill="#d4d4d8"/>
+  <rect x="150" y="92" width="30" height="8" rx="3" fill="#e4e4e7"/>
+</svg>

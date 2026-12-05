@@ -22,10 +22,40 @@
                     <span class="panel-hint">10 selected</span>
                 </div>
                 <div class="panel-body">
-                    <div class="project-grid">
+                    <div class="project-grid works-grid">
+
+                        <a class="project-card" href="https://photonsborobhairion.netlify.app/" target="_blank" rel="noopener">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/photons.png')">
+                                <span class="cover-mark">PH</span>
+                                <span class="cover-tag">Photography</span>
+                            </div>
+                            <h3>Photons <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                A responsive photography portfolio with gallery, about and
+                                contact pages.
+                            </p>
+                            <div class="project-tech">
+                                <span>HTML</span><span>CSS</span><span>Photography</span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" href="https://zenggcafe.netlify.app" target="_blank" rel="noopener">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/works/zengg-cafe.svg')">
+                                <span class="cover-mark">ZC</span>
+                                <span class="cover-tag">React · Supabase</span>
+                            </div>
+                            <h3>Zengg Cafe <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                Cafe management system with automated pricing, menu management,
+                                customer feedback integration and a custom React/Supabase dashboard.
+                            </p>
+                            <div class="project-tech">
+                                <span>React</span><span>Supabase</span><span>Dashboard</span>
+                            </div>
+                        </a>
 
                         <a class="project-card featured" href="https://borobhairion.github.io/Unicircle/" target="_blank" rel="noopener">
-                            <div class="project-cover">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/works/unicircle.svg')">
                                 <span class="cover-mark">UC</span>
                                 <span class="cover-tag">Featured · Software Engineering</span>
                             </div>
@@ -44,12 +74,12 @@
                             </div>
                         </a>
 
-                        <a class="project-card" href="https://github.com/BorobhaiRion/AquAlert" target="_blank" rel="noopener">
-                            <div class="project-cover">
-                                <span class="cover-mark">AA</span>
-                                <span class="cover-tag">Competition · Team</span>
+                        <a class="project-card" href="/solvio.html">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/solvio.jpg')">
+                                <span class="cover-mark">SA</span>
+                                <span class="cover-tag">Solvio AI · Hackathon</span>
                             </div>
-                            <h3>AquaAlert <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <h3>Solvio Ai Hackathon <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
                             <p class="project-desc">
                                 Team project developed for the SSSolvio competition, Round 2,
                                 built around a practical water-safety problem.
@@ -59,23 +89,8 @@
                             </div>
                         </a>
 
-                        <a class="project-card" href="https://zenggcafe.netlify.app" target="_blank" rel="noopener">
-                            <div class="project-cover">
-                                <span class="cover-mark">ZC</span>
-                                <span class="cover-tag">React · Supabase</span>
-                            </div>
-                            <h3>Zengg Cafe <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
-                            <p class="project-desc">
-                                Cafe management system with automated pricing, menu management,
-                                customer feedback integration and a custom React/Supabase dashboard.
-                            </p>
-                            <div class="project-tech">
-                                <span>React</span><span>Supabase</span><span>Dashboard</span>
-                            </div>
-                        </a>
-
                         <a class="project-card" href="https://github.com/BorobhaiRion/Webtech-Group-4" target="_blank" rel="noopener">
-                            <div class="project-cover">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/works/webtech-group-4.svg')">
                                 <span class="cover-mark">W4</span>
                                 <span class="cover-tag">PHP · MVC</span>
                             </div>
@@ -89,23 +104,8 @@
                             </div>
                         </a>
 
-                        <a class="project-card" href="https://borobhairion.github.io/photons--/" target="_blank" rel="noopener">
-                            <div class="project-cover">
-                                <span class="cover-mark">PH</span>
-                                <span class="cover-tag">Photography</span>
-                            </div>
-                            <h3>Photons <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
-                            <p class="project-desc">
-                                A responsive photography portfolio with gallery, about and
-                                contact pages, published on GitHub Pages.
-                            </p>
-                            <div class="project-tech">
-                                <span>HTML</span><span>CSS</span><span>GitHub Pages</span>
-                            </div>
-                        </a>
-
                         <a class="project-card" href="https://borobhaiRion.itch.io/beginner-worrior" target="_blank" rel="noopener">
-                            <div class="project-cover">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/game.png')">
                                 <span class="cover-mark">BW</span>
                                 <span class="cover-tag">Game</span>
                             </div>
@@ -120,7 +120,7 @@
                         </a>
 
                         <a class="project-card" href="/linefollower.html">
-                            <div class="project-cover">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/projects/line-follower.jpeg')">
                                 <span class="cover-mark">LF</span>
                                 <span class="cover-tag">Embedded · Arduino</span>
                             </div>
@@ -134,23 +134,8 @@
                             </div>
                         </a>
 
-                        <a class="project-card" href="https://borobhairion.github.io/Virtual-portfolio3.0/" target="_blank" rel="noopener">
-                            <div class="project-cover">
-                                <span class="cover-mark">V3</span>
-                                <span class="cover-tag">Web · This site</span>
-                            </div>
-                            <h3>Virtual Portfolio 3.0 <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
-                            <p class="project-desc">
-                                A responsive multi-page portfolio built with EJS, Express and
-                                Tailwind, with theme switching, routing and a command palette.
-                            </p>
-                            <div class="project-tech">
-                                <span>EJS</span><span>Express</span><span>Tailwind</span>
-                            </div>
-                        </a>
-
                         <div class="project-card">
-                            <div class="project-cover">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/projects/ggs.svg')">
                                 <span class="cover-mark">AS</span>
                                 <span class="cover-tag">Embedded · Arduino</span>
                             </div>
@@ -164,12 +149,12 @@
                             </div>
                         </div>
 
-                        <div class="project-card">
-                            <div class="project-cover">
+                        <a class="project-card" href="/Abstract-Human%20Bangla.txt" data-popup-src="/Abstract-Human%20Bangla.txt" data-popup-name="humanai-bangla-abstract" target="_blank" rel="noopener">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/works/humanai-bangla.svg')">
                                 <span class="cover-mark">RS</span>
                                 <span class="cover-tag">Research · NLP</span>
                             </div>
-                            <h3>HumanAI-Bangla</h3>
+                            <h3>HumanAI-Bangla <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
                             <p class="project-desc">
                                 Co-author of a dataset and benchmark for classifying human,
                                 AI-assisted and AI-generated Bangla social media text
@@ -178,14 +163,14 @@
                             <div class="project-tech">
                                 <span>NLP</span><span>Dataset</span><span>Benchmark</span>
                             </div>
-                        </div>
+                        </a>
 
-                        <div class="project-card">
-                            <div class="project-cover">
+                        <a class="project-card" href="https://www.kaggle.com/code/borobhairion/nlp-task" target="_blank" rel="noopener">
+                            <div class="project-cover has-bg" style="--cover-bg: url('/assets/works/bangla-sentiment.svg')">
                                 <span class="cover-mark">BE</span>
                                 <span class="cover-tag">Research · NLP</span>
                             </div>
-                            <h3>Bangla E-Commerce Review Sentiment</h3>
+                            <h3>Bangla E-Commerce Review Sentiment <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
                             <p class="project-desc">
                                 Compared preprocessing methods, text representations and classical
                                 classifiers on short Bangla reviews (BECS dataset) for CSC4233 NLP.
@@ -193,7 +178,7 @@
                             <div class="project-tech">
                                 <span>Sentiment analysis</span><span>Classifiers</span><span>Python</span>
                             </div>
-                        </div>
+                        </a>
 
                     </div>
                 </div>

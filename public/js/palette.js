@@ -21,9 +21,9 @@
         { label: 'Toggle theme (light / dark)', hint: 'Ctrl+Shift+L', run: toggleTheme },
         { label: 'Open GitHub profile', hint: 'external', run: function () { openExternal('https://github.com/BorobhaiRion'); } },
         { label: 'Open LinkedIn profile', hint: 'external', run: function () { openExternal('https://www.linkedin.com/in/rionkhan801/'); } },
-        { label: 'Open Photography / Photons', hint: 'external', run: function () { openExternal('https://borobhairion.github.io/photons--/'); } },
+        { label: 'Open Photography / Photons', hint: 'external', run: function () { openExternal('https://photonsborobhairion.netlify.app/'); } },
         { label: 'Open UniCircle project', hint: 'external', run: function () { openExternal('https://borobhairion.github.io/Unicircle/'); } },
-        { label: 'Open AquaAlert repository', hint: 'external', run: function () { openExternal('https://github.com/BorobhaiRion/AquAlert'); } }
+        { label: 'Open Solvio Ai Hackathon repository', hint: 'external', run: function () { openExternal('https://github.com/BorobhaiRion/AquAlert'); } }
     ];
 
     var palette = null;

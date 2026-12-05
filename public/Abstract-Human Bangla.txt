@@ -1,0 +1,29 @@
+Abstract—Reliable text-source detection remains challenging
+in low-resource, code-mixed languages such as Bangla, while
+existing research largely treats the task as a binary distinction
+between human-written and machine-generated text. We intro
+duce HumanAI-Bangla, a 26,044-record dataset spanning three
+fine-grained categories: human-written, AI-assisted, and AI
+generated Bangla social media text. We establish a reproducible
+classification benchmark using character-level statistical baselines
+and a fine-tuned multilingual transformer. The results show
+that AI-generated text from this generator family is reliably
+detected, while the boundary between human and AI-assisted
+text remains genuinely difficult for both approaches, confirming
+AI-assisted text as a distinct and harder detection category.
+We further conduct a multi-axis linguistic homogeneity analysis,
+extending prior evidence of reduced diversity in large language
+model output to Bangla social media setting. The findings show
+that AI-generated text is simultaneously less semantically diverse
+and more syntactically varied than human writing. Our fine
+tuned multilingual transformer detects AI-generated text with
+F1 ≥ 0.96, yet drops to just 0.70–0.75 F1 on the human/AI
+assisted boundary, underscoring AI-assistance as the harder
+and more realistic detection challenge. Together, the dataset,
+benchmark, and analysis provide a realistic foundation for fine
+grained AI-text detection research in a code-mixed, low-resource
+setting.
+Index Terms—AI-generated text detection, large language
+models, Bangla natural language processing, code-mixed text,
+low-resource languages, linguistic diversity, text classification,
+social media text, benchmark dataset

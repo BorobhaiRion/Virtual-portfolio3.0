@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="Cafe">
+  <rect width="240" height="120" fill="#f4f4f5"/>
+  <path d="M88 40 q4 -8 0 -14 q-4 -6 0 -12" stroke="#a1a1aa" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M104 40 q4 -8 0 -14 q-4 -6 0 -12" stroke="#a1a1aa" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M120 40 q4 -8 0 -14 q-4 -6 0 -12" stroke="#a1a1aa" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="74" y="46" width="64" height="46" rx="8" fill="#e4e4e7" stroke="#71717a" stroke-width="3"/>
+  <path d="M138 54 h12 a12 12 0 0 1 0 24 h-12" stroke="#71717a" stroke-width="3" fill="none"/>
+  <ellipse cx="106" cy="98" rx="44" ry="7" fill="#d4d4d8" stroke="#71717a" stroke-width="3"/>
+  <rect x="168" y="44" width="48" height="56" rx="6" fill="#fafafa" stroke="#a1a1aa" stroke-width="3"/>
+  <line x1="176" y1="58" x2="208" y2="58" stroke="#a1a1aa" stroke-width="3"/>
+  <line x1="176" y1="70" x2="208" y2="70" stroke="#d4d4d8" stroke-width="3"/>
+  <line x1="176" y1="82" x2="200" y2="82" stroke="#d4d4d8" stroke-width="3"/>
+</svg>

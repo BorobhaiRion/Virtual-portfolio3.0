@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="Sentiment analysis bars">
+  <rect width="240" height="120" fill="#f4f4f5"/>
+  <rect x="52" y="52" width="28" height="44" rx="4" fill="#d4d4d8" stroke="#71717a" stroke-width="3"/>
+  <rect x="96" y="38" width="28" height="58" rx="4" fill="#e4e4e7" stroke="#71717a" stroke-width="3"/>
+  <rect x="140" y="22" width="28" height="74" rx="4" fill="#e4e4e7" stroke="#52525b" stroke-width="3"/>
+  <line x1="40" y1="100" x2="184" y2="100" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+  <path d="M196 30 h24 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-14 l-8 8 v-8 h-2 a6 6 0 0 1 -6 -6 V36 a6 6 0 0 1 6 -6 Z" fill="#fafafa" stroke="#71717a" stroke-width="3"/>
+  <line x1="200" y1="42" x2="216" y2="42" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+  <line x1="200" y1="52" x2="212" y2="52" stroke="#d4d4d8" stroke-width="3" stroke-linecap="round"/>
+</svg>

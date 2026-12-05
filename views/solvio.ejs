@@ -1,0 +1,81 @@
+<%- await include('partials/head', { title: 'Solvio Ai Hackathon — Md Foize Khan Rion', description: 'Solvio Ai Hackathon — team project for the SSSolvio competition, Round 2. We have managed to get to the 2nd round of the hackathon with this project.' }) %>
+<body>
+
+    <%- await include('partials/navbar', { active: 'works' }) %>
+
+    <main id="main" class="page" tabindex="-1">
+        <div class="frame">
+
+            <section class="panel reveal" aria-labelledby="project-title">
+                <div class="panel-body">
+                    <p class="eyebrow"><a href="/works.html">Works</a> / Hackathon</p>
+                    <h1 class="panel-title" id="project-title">Solvio Ai Hackathon</h1>
+                    <p class="hero-role">SSSolvio competition · 2nd round · Team project</p>
+                </div>
+            </section>
+
+            <div class="hatch-divider" aria-hidden="true"></div>
+
+            <section class="panel reveal" aria-labelledby="overview-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="overview-title">Project Overview</h2>
+                </div>
+                <div class="panel-body">
+                    <figure class="project-figure">
+                        <img src="/solvio.jpg" alt="Solvio Ai Hackathon — AquaAlert project" width="960" height="720" fetchpriority="high" decoding="async">
+                    </figure>
+                    <div class="prose">
+                        <p>
+                            <strong>AquaAlert</strong> — a team project developed for the SSSolvio
+                            competition, Round 2, built around a practical water-safety problem.
+                            <a href="https://borobhairion.github.io/AquAlert/" target="_blank" rel="noopener">AquaAlert</a>
+                        </p>
+                        <p>
+                            We have managed to get to the 2nd round of the hackathon with this project.
+                        </p>
+                    </div>
+                    <div class="tag-list timeline-tags">
+                        <span class="tag">Hackathon</span>
+                        <span class="tag">Teamwork</span>
+                        <span class="tag">Web</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel reveal" aria-labelledby="links-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="links-title">View project</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="btn-row">
+                        <a class="btn btn-primary" href="https://github.com/BorobhaiRion/AquAlert" target="_blank" rel="noopener">
+                            <%- await include('partials/icon', { name: 'github' }) %>
+                            <span>GitHub repository</span>
+                        </a>
+                        <a class="btn" href="https://borobhairion.github.io/AquAlert/" target="_blank" rel="noopener">
+                            <%- await include('partials/icon', { name: 'arrow-up-right' }) %>
+                            <span>Live project</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel reveal" aria-labelledby="back-title">
+                <div class="panel-body">
+                    <div class="btn-row">
+                        <a class="btn" href="/works.html">
+                            <%- await include('partials/icon', { name: 'folder' }) %>
+                            <span>Back to works</span>
+                        </a>
+                        <a class="btn" href="/Md_Foize_Khan_Rion_CV.docx" download>
+                            <%- await include('partials/icon', { name: 'download' }) %>
+                            <span>Download CV</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <%- await include('partials/footer') %>

@@ -235,6 +235,27 @@
         });
     }
 
+    function initReferenceCards() {
+        Array.prototype.forEach.call(document.querySelectorAll('.reference-card'), function (card) {
+            card.addEventListener('click', function (event) {
+                if (event.target.closest && event.target.closest('a, button')) return;
+                var primary = card.querySelector('.reference-contact a, [data-lightbox-src]');
+                if (primary && typeof primary.click === 'function') primary.click();
+            });
+        });
+    }
+
+    function initPopups() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-popup-src]'), function (trigger) {
+            trigger.addEventListener('click', function (event) {
+                event.preventDefault();
+                var src = trigger.getAttribute('data-popup-src');
+                var name = trigger.getAttribute('data-popup-name') || '_blank';
+                window.open(src, name, 'popup=yes,width=760,height=640,noopener');
+            });
+        });
+    }
+
     /* -------------------------------------------------------------------- init */
 
     function init() {
@@ -244,6 +265,8 @@
         initMenu();
         initLightbox();
         initAnchors();
+        initPopups();
+        initReferenceCards();
     }
 
     if (document.readyState === 'loading') {
