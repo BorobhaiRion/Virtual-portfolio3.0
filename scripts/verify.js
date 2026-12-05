@@ -99,10 +99,9 @@ const EXPECTED = {
             'Zengg Cafe',
             'UniCircle',
             'Solvio Ai Hackathon',
-            'Webtech Group 4',
             'Beginner Warrior',
             'Arduino Line Follower Robot',
-            'Arduino Autonomous System',
+            'WEBTECH',
             'HumanAI-Bangla',
             'Bangla E-Commerce Review Sentiment'
         ],
