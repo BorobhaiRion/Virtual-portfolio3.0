@@ -328,13 +328,23 @@ kbd {
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--link);
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
     text-decoration: none;
 }
 
-.primary-nav a:hover,
-.primary-nav a[aria-current='page'] {
+.primary-nav a:hover {
     color: var(--link-hover);
+}
+
+/* Selected nav item: bold, green and glowing. */
+.primary-nav a[aria-current='page'] {
+    color: var(--success);
+    font-weight: 700;
+    font-synthesis-weight: normal;
+    text-shadow:
+        0 0 4px color-mix(in oklab, var(--success) 60%, transparent),
+        0 0 10px color-mix(in oklab, var(--success) 40%, transparent),
+        0 0 18px color-mix(in oklab, var(--success) 25%, transparent);
 }
 
 .header-tools {
@@ -454,9 +464,20 @@ kbd {
     font-size: 0.875rem;
 }
 
-.mobile-menu a:hover,
+.mobile-menu a:hover {
+    background: var(--surface);
+}
+
+/* Selected nav item: bold, green and glowing. */
 .mobile-menu a[aria-current='page'] {
     background: var(--surface);
+    color: var(--success);
+    font-weight: 700;
+    font-synthesis-weight: normal;
+    text-shadow:
+        0 0 4px color-mix(in oklab, var(--success) 60%, transparent),
+        0 0 10px color-mix(in oklab, var(--success) 40%, transparent),
+        0 0 18px color-mix(in oklab, var(--success) 25%, transparent);
 }
 
 /* --------------------------------------------------------------------------
