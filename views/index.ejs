@@ -1,61 +1,278 @@
-<%- await include('partials/head', { title: 'Virtual-portfolio3.0' }) %>
+<%- await include('partials/head', { title: 'Md Foize Khan Rion — Software Engineer & CS Student', description: 'Portfolio of Md Foize Khan Rion — computer science student at AIUB, junior software engineer at Suvastu Properties, full-stack developer and photojournalist.' }) %>
 <body>
-
-    <%- await include('partials/preloader') %>
 
     <%- await include('partials/navbar', { active: 'home' }) %>
 
-    <main id="main" class="wrap" tabindex="-1">
-        <div class="portrait-zoom" data-cursor="zoom">
-            <img class="portrait reveal" src="/assets/R1.jpg" width="256" height="256" fetchpriority="high" decoding="async" alt="Portrait of Md Foize Khan Rion">
-            <span class="portrait-lens" aria-hidden="true"></span>
+    <main id="main" class="page" tabindex="-1">
+        <div class="frame">
+
+            <div class="dot-banner" aria-hidden="true">
+                <span class="brand-mark brand-mark-lg">FR</span>
+            </div>
+
+            <div class="hero-card">
+                <div class="avatar-col">
+                    <img class="avatar" src="/assets/R1.jpg" width="160" height="160" fetchpriority="high" decoding="async" alt="Portrait of Md Foize Khan Rion">
+                </div>
+                <div class="hero-info">
+                    <p class="eyebrow">Dhaka, Bangladesh</p>
+                    <h1>Md Foize Khan Rion</h1>
+                    <p class="hero-role">Computer Science Student · Junior Software Engineer</p>
+                    <p class="hero-badge">Open to internships &amp; junior roles</p>
+                </div>
+            </div>
+
+            <div class="hatch-divider" aria-hidden="true"></div>
+
+            <section class="panel reveal" aria-labelledby="overview-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="overview-title">Overview</h2>
+                    <span class="panel-hint">vCard</span>
+                </div>
+                <div class="panel-body">
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="icon-chip"><%- await include('partials/icon', { name: 'briefcase' }) %></span>
+                            <span>Junior Software Engineer @ <a href="https://suvastuproperties.com" target="_blank" rel="noopener">Suvastu Properties</a></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon-chip"><%- await include('partials/icon', { name: 'graduation' }) %></span>
+                            <span>BSc CSE @ AIUB · <span class="muted">CGPA 3.58 / 4.00</span></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon-chip"><%- await include('partials/icon', { name: 'map-pin' }) %></span>
+                            <span>Bashundhara R/A, Dhaka</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon-chip"><%- await include('partials/icon', { name: 'mail' }) %></span>
+                            <a href="mailto:rion801@gmail.com" data-cursor="copy">rion801@gmail.com</a>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon-chip"><%- await include('partials/icon', { name: 'phone' }) %></span>
+                            <a href="tel:+8801790799857">+880 1790799857</a>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon-chip"><%- await include('partials/icon', { name: 'globe' }) %></span>
+                            <a href="https://borobhairion.github.io" target="_blank" rel="noopener">borobhairion.github.io</a>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon-chip"><%- await include('partials/icon', { name: 'camera' }) %></span>
+                            <a href="https://borobhairion.github.io/photons--/" target="_blank" rel="noopener">Photography / Photons</a>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon-chip"><%- await include('partials/icon', { name: 'calendar' }) %></span>
+                            <span>Available for internships &amp; junior roles</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel reveal" aria-labelledby="social-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="social-title">Social Links</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="social-grid">
+                        <a class="social-card" href="https://www.linkedin.com/in/rionkhan801/" target="_blank" rel="noopener">
+                            <span class="social-icon"><%- await include('partials/icon', { name: 'linkedin', size: 20 }) %></span>
+                            <span class="social-body">
+                                <h3>LinkedIn</h3>
+                                <p>@rionkhan801</p>
+                            </span>
+                            <span class="social-arrow"><%- await include('partials/icon', { name: 'arrow-up-right' }) %></span>
+                        </a>
+                        <a class="social-card" href="https://github.com/BorobhaiRion" target="_blank" rel="noopener">
+                            <span class="social-icon"><%- await include('partials/icon', { name: 'github', size: 20 }) %></span>
+                            <span class="social-body">
+                                <h3>GitHub</h3>
+                                <p>@BorobhaiRion</p>
+                            </span>
+                            <span class="social-arrow"><%- await include('partials/icon', { name: 'arrow-up-right' }) %></span>
+                        </a>
+                        <a class="social-card" href="https://borobhairion.github.io/photons--/" target="_blank" rel="noopener">
+                            <span class="social-icon"><%- await include('partials/icon', { name: 'camera', size: 20 }) %></span>
+                            <span class="social-body">
+                                <h3>Photography</h3>
+                                <p>Photons / Borobhairion</p>
+                            </span>
+                            <span class="social-arrow"><%- await include('partials/icon', { name: 'arrow-up-right' }) %></span>
+                        </a>
+                        <a class="social-card" href="mailto:rion801@gmail.com">
+                            <span class="social-icon"><%- await include('partials/icon', { name: 'mail', size: 20 }) %></span>
+                            <span class="social-body">
+                                <h3>Email</h3>
+                                <p>rion801@gmail.com</p>
+                            </span>
+                            <span class="social-arrow"><%- await include('partials/icon', { name: 'arrow-up-right' }) %></span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel reveal" aria-labelledby="about-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="about-title">About</h2>
+                    <span class="panel-hint">Summary</span>
+                </div>
+                <div class="panel-body prose">
+                    <p>
+                        I am a <strong>Computer Science and Engineering</strong> student at
+                        American International University-Bangladesh and a
+                        <strong>Junior Software Engineer</strong> at Suvastu Properties, where I
+                        build modules inside a live ERP system. My interests sit at the
+                        intersection of <strong>full-stack web development</strong>,
+                        <strong>machine learning and NLP</strong>, and
+                        <strong>embedded systems</strong>.
+                    </p>
+                    <p>
+                        I care about clean architecture, reliable delivery and the small
+                        details that make software feel considered. Alongside engineering, I
+                        work as a photojournalist and volunteer with the IEEE AIUB Student
+                        Branch.
+                    </p>
+                    <p><a href="/about.html">Read the full story →</a></p>
+                </div>
+            </section>
+
+            <section class="panel reveal" aria-labelledby="skills-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="skills-title">Skills &amp; Technologies</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="skill-groups">
+                        <div class="skill-group">
+                            <h3>Languages</h3>
+                            <ul class="tag-list">
+                                <li class="tag">C++</li>
+                                <li class="tag">Python</li>
+                                <li class="tag">Java</li>
+                                <li class="tag">JavaScript</li>
+                                <li class="tag">PHP</li>
+                                <li class="tag">C# (.NET)</li>
+                                <li class="tag">SQL</li>
+                                <li class="tag">HTML</li>
+                                <li class="tag">CSS</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Web &amp; Databases</h3>
+                            <ul class="tag-list">
+                                <li class="tag">React</li>
+                                <li class="tag">MVC (PHP)</li>
+                                <li class="tag">Supabase</li>
+                                <li class="tag">Oracle 10g</li>
+                                <li class="tag">MySQL</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>ML &amp; AI</h3>
+                            <ul class="tag-list">
+                                <li class="tag">NLP</li>
+                                <li class="tag">Sentiment analysis</li>
+                                <li class="tag">Model training</li>
+                                <li class="tag">Algorithm design</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Tools &amp; Practices</h3>
+                            <ul class="tag-list">
+                                <li class="tag">Git &amp; GitHub</li>
+                                <li class="tag">Software testing</li>
+                                <li class="tag">UI design</li>
+                                <li class="tag">Arduino</li>
+                                <li class="tag">Electronics</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel reveal" aria-labelledby="projects-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="projects-title">Featured Projects</h2>
+                    <span class="panel-hint"><a href="/works.html">All works</a></span>
+                </div>
+                <div class="panel-body">
+                    <div class="project-grid">
+                        <a class="project-card featured" href="https://borobhairion.github.io/Unicircle/" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">UC</span>
+                                <span class="cover-tag">Featured · Software Engineering</span>
+                            </div>
+                            <h3>UniCircle <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                The Unified Student Ecosystem — a verified student-only
+                                marketplace, housing/roommate finder and tutoring platform,
+                                planned with Scrum, an SRS and a full Figma UI/UX spec.
+                            </p>
+                            <div class="project-tech">
+                                <span>Requirements</span><span>UI/UX</span><span>Scrum</span><span>Web</span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" href="https://zenggcafe.netlify.app" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">ZC</span>
+                                <span class="cover-tag">React · Supabase</span>
+                            </div>
+                            <h3>Zengg Cafe <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                Cafe management system with automated pricing, menu
+                                management, customer feedback and a custom dashboard.
+                            </p>
+                            <div class="project-tech">
+                                <span>React</span><span>Supabase</span><span>Dashboard</span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" href="https://github.com/BorobhaiRion/AquAlert" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">AA</span>
+                                <span class="cover-tag">Competition · Team</span>
+                            </div>
+                            <h3>AquaAlert <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                Team project built for the SSSolvio competition, Round 2,
+                                focused on a practical water-safety problem.
+                            </p>
+                            <div class="project-tech">
+                                <span>Hackathon</span><span>Teamwork</span><span>Web</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel reveal" aria-labelledby="experience-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="experience-title">Experience</h2>
+                    <span class="panel-hint"><a href="/experience.html">Details</a></span>
+                </div>
+                <div class="panel-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-top">
+                                <h3>Intern – Software Developer</h3>
+                                <span class="timeline-period">Sep 2026 — Dec 2026</span>
+                            </div>
+                            <p class="timeline-org">Suvastu Properties Ltd. · Dhaka</p>
+                            <p class="project-desc">Building a module within the company ERP on a live production codebase.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-top">
+                                <h3>Volunteer &amp; Lead Photojournalist</h3>
+                                <span class="timeline-period">Present</span>
+                            </div>
+                            <p class="timeline-org">IEEE AIUB Student Branch · Dhaka</p>
+                            <p class="project-desc">Coordinating branch activities and documenting events with the media team.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <%- await include('partials/cv-cta', { heading: 'Prefer it as a document?', note: 'The complete CV — education, experience, projects and skills — in one file.' }) %>
+
         </div>
-
-        <h1 data-scramble>Md Foize Khan Rion</h1>
-
-        <p class="reveal">
-            I am a passionate and dedicated developer eager to bring innovative solutions to the tech industry.
-            With a solid foundation in programming languages such as Java, Python, CSS, C++, and JavaScript.
-            I have honed my skills through various personal and academic projects. My keen interest in web and software development
-            drives me to continuously learn and stay updated with the latest technologies.
-            I am enthusiastic about securing an internship where I can apply my knowledge, collaborate with professionals, and contribute
-            to impactful projects. Additionally,
-            I am interested in gaining knowledge in public relations to effectively communicate and promote technological advancements.
-            My goal is to leverage my technical skills, creativity, and PR knowledge to deliver exceptional results and grow as a developer.
-        </p>
-        <p class="reveal">Thank you</p>
-
-        <hr>
-
-        <h2 data-scramble>Skills &amp; Technologies</h2>
-        <ul class="skills reveal">
-            <li><img src="/assets/js.png" width="20" height="20" loading="lazy" decoding="async" alt="JavaScript" title="JavaScript"> JavaScript</li>
-            <li><img src="/assets/message.png" width="20" height="20" loading="lazy" decoding="async" alt="Message" title="Message"> Message</li>
-            <li><img src="/assets/c.png" width="20" height="20" loading="lazy" decoding="async" alt="C Language" title="C Language"> C Language</li>
-            <li><img src="/assets/github.png" width="20" height="20" loading="lazy" decoding="async" alt="GitHub" title="GitHub"> GitHub</li>
-            <li><img src="/assets/word.png" width="20" height="20" loading="lazy" decoding="async" alt="Word" title="Word"> Word</li>
-            <li><img src="/assets/excel.png" width="20" height="20" loading="lazy" decoding="async" alt="Excel" title="Excel"> Excel</li>
-            <li><img src="/assets/java.png" width="20" height="20" loading="lazy" decoding="async" alt="Java" title="Java"> Java</li>
-            <li><img src="/assets/python.png" width="20" height="20" loading="lazy" decoding="async" alt="Python" title="Python"> Python</li>
-            <li><img src="/assets/css-3.png" width="20" height="20" loading="lazy" decoding="async" alt="CSS3" title="CSS3"> CSS3</li>
-            <li><img src="/assets/html-5.png" width="20" height="20" loading="lazy" decoding="async" alt="HTML5" title="HTML5"> HTML5</li>
-        </ul>
-
-        <hr>
-
-        <h2 data-scramble>Contact Information</h2>
-        <ul class="reveal">
-            <li>+880 1790799857</li>
-            <li>EMAIL: <a href="mailto:rion801@gmail.com" data-cursor="copy">rion801@gmail.com</a></li>
-            <li><a href="https://borobhairion.github.io/photons--/" title="Photography Website" target="_blank" rel="noopener" data-cursor="open">Photography/Borobhairion</a></li>
-            <li>Bashundhara R/A, Dhaka</li>
-            <li>LINKEDIN: <a href="https://linkedin.com/in/rionkhan801" target="_blank" rel="noopener" data-cursor="open">linkedin.com/in/rionkhan801</a></li>
-            <li>GITHUB: <a href="https://github.com/BorobhaiRion" target="_blank" rel="noopener" data-cursor="open">github.com/BorobhaiRion</a></li>
-        </ul>
-
-        <hr>
-
-        <%- await include('partials/cv-cta') %>
     </main>
 
     <%- await include('partials/footer') %>

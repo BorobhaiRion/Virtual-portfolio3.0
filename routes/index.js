@@ -18,6 +18,7 @@ const HOME_ALIASES = ['/index.html', '/index', '/home'];
 const PAGE_ALIASES = {
     '/about': '/about.html',
     '/works': '/works.html',
+    '/experience': '/experience.html',
     '/linefollower': '/linefollower.html',
     '/loading': '/loading.html'
 };
@@ -36,6 +37,7 @@ function registerRoutes(app) {
     // Pages
     app.get('/about.html', pageController.pages.about);
     app.get('/works.html', pageController.pages.works);
+    app.get('/experience.html', pageController.pages.experience);
     app.get('/linefollower.html', pageController.pages.lineFollower);
     app.get('/loading.html', pageController.pages.loading);
 

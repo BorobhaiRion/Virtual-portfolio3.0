@@ -46,6 +46,11 @@
   status = 301
 
 [[redirects]]
+  from = "/experience"
+  to = "/experience.html"
+  status = 301
+
+[[redirects]]
   from = "/linefollower"
   to = "/linefollower.html"
   status = 301

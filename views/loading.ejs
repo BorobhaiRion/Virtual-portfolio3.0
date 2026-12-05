@@ -3,33 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#f4f4ef">
+    <meta name="theme-color" content="#ffffff">
     <meta name="color-scheme" content="light dark">
     <meta name="robots" content="noindex">
     <title>Loading...</title>
     <style>
         :root {
             color-scheme: light dark;
+            --bg: #ffffff;
+            --text: #09090b;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #09090b;
+                --text: #fafafa;
+            }
+        }
+        * {
+            box-sizing: border-box;
         }
         body {
             margin: 0;
             overflow: hidden;
-            background-color: #f4f4ef;
-            color: #98575f;
-        }
-        @media (prefers-color-scheme: dark) {
-            body {
-                background-color: #07110b;
-                color: #67ffb2;
-            }
+            background-color: var(--bg);
+            color: var(--text);
         }
         .loader {
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            font-family: "Courier New", Courier, monospace;
+            font-family: "IBM Plex Mono", "Courier New", Courier, monospace;
             font-size: 5em;
+            letter-spacing: 0.08em;
         }
     </style>
 </head>

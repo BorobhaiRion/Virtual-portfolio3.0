@@ -25,6 +25,7 @@ const HOME_ALIASES = ['/index.html', '/index', '/home'];
 const PAGE_ALIASES = {
     '/about': '/about.html',
     '/works': '/works.html',
+    '/experience': '/experience.html',
     '/linefollower': '/linefollower.html',
     '/loading': '/loading.html'
 };

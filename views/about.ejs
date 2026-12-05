@@ -1,117 +1,183 @@
-<%- await include('partials/head', { title: 'About Me - Md Foize Khan Rion', description: 'Education, technical skills and professional background of Md Foize Khan Rion.' }) %>
+<%- await include('partials/head', { title: 'About — Md Foize Khan Rion', description: 'Education, technical skills, research and professional background of Md Foize Khan Rion.' }) %>
 <body>
-
-    <%- await include('partials/preloader') %>
 
     <%- await include('partials/navbar', { active: 'about' }) %>
 
-    <main id="main" class="wrap" tabindex="-1">
-        <h1 data-scramble>About Me</h1>
+    <main id="main" class="page" tabindex="-1">
+        <div class="frame">
 
-        <hr>
+            <section class="panel reveal" aria-labelledby="about-title">
+                <div class="panel-body">
+                    <p class="eyebrow">About</p>
+                    <h1 class="panel-title" id="about-title">About Me</h1>
+                    <p class="hero-role">Computer Science student · Junior Software Engineer · Photojournalist</p>
+                </div>
+            </section>
 
-        <h2 data-scramble>Personal Statement</h2>
-        <p class="reveal">
-            As a Computer Science and Engineering student, I am motivated to continually develop my skills and grow professionally. I have experience building interfaces and websites, using GitHub, solving problems, and collaborating on team projects. Beyond coursework, I have hands-on experience in embedded systems, having built and programmed an Arduino-based autonomous system from scratch, working through real hardware and software challenges to bring it to life. My research interests include machine learning algorithms, sentiment analysis, NLP, and real-world problem-solving, and I hope to conduct impactful research and leave a meaningful mark in the field.
-        </p>
+            <div class="hatch-divider" aria-hidden="true"></div>
 
-        <hr>
+            <section class="panel reveal" aria-labelledby="statement-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="statement-title">Professional Summary</h2>
+                </div>
+                <div class="panel-body prose">
+                    <p>
+                        Computer Science and Engineering student (<strong>CGPA 3.58 / 4.00</strong>)
+                        and Junior Software Engineer with hands-on experience in web development,
+                        ERP module development and embedded systems. Research interests include
+                        machine learning, NLP and sentiment analysis, with a focus on Bangla
+                        language problems.
+                    </p>
+                    <p>
+                        I enjoy working through real requirements on a live codebase, following
+                        professional workflows such as version control and collaborative delivery.
+                        My goal is to build reliable, well-structured software and contribute to
+                        research with practical impact.
+                    </p>
+                </div>
+            </section>
 
-        <h2 data-scramble>Education</h2>
-        <ul class="reveal">
-            <li><b>Bachelor of Computer Science</b> | American International University-Bangladesh | Kuril, Dhaka | 6/2023-9/2026<br>
-                <span>Cumulative GPA: 3.71/4.00</span>
-            </li>
-            <li><b>Hamidpur Al-Hera college</b> | Science | Hamidpur,Jashore | 6/2019-12/2021<br>
-                <span>Cumulative GPA: 4.98/5.00</span>
-            </li>
-            <li><b>Jashore zilla School</b> | Science | Mujib Sarak,Jashore | 2011-2019<br>
-                <span>Cumulative GPA: 4.72/5.00</span>
-            </li>
-        </ul>
+            <section class="panel reveal" aria-labelledby="education-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="education-title">Education</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-top">
+                                <h3>BSc in Computer Science &amp; Engineering</h3>
+                                <span class="timeline-period">6/2023 — Present</span>
+                            </div>
+                            <p class="timeline-org">American International University-Bangladesh (AIUB) · Kuril, Dhaka</p>
+                            <p class="project-desc">Ongoing, 12th semester · CGPA 3.58 / 4.00</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-top">
+                                <h3>Higher Secondary Certificate — Science</h3>
+                                <span class="timeline-period">6/2019 — 12/2021</span>
+                            </div>
+                            <p class="timeline-org">Hamidpur Al-Hera College · Hamidpur, Jashore</p>
+                            <p class="project-desc">GPA 4.98 / 5.00</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-top">
+                                <h3>Secondary School Certificate — Science</h3>
+                                <span class="timeline-period">2011 — 2019</span>
+                            </div>
+                            <p class="timeline-org">Jashore Zilla School · Mujib Sarak, Jashore</p>
+                            <p class="project-desc">GPA 4.72 / 5.00</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        <hr>
+            <section class="panel reveal" aria-labelledby="skills-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="skills-title">Technical Skills</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="skill-groups">
+                        <div class="skill-group">
+                            <h3>Languages</h3>
+                            <ul class="tag-list">
+                                <li class="tag">C++</li>
+                                <li class="tag">Python</li>
+                                <li class="tag">Java</li>
+                                <li class="tag">JavaScript</li>
+                                <li class="tag">PHP</li>
+                                <li class="tag">C# (.NET)</li>
+                                <li class="tag">SQL</li>
+                                <li class="tag">HTML</li>
+                                <li class="tag">CSS</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Web &amp; Databases</h3>
+                            <ul class="tag-list">
+                                <li class="tag">React</li>
+                                <li class="tag">MVC (PHP)</li>
+                                <li class="tag">Supabase</li>
+                                <li class="tag">Oracle 10g</li>
+                                <li class="tag">MySQL</li>
+                                <li class="tag">SQL</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Machine Learning &amp; AI</h3>
+                            <ul class="tag-list">
+                                <li class="tag">Model training fundamentals</li>
+                                <li class="tag">Sentiment analysis</li>
+                                <li class="tag">NLP</li>
+                                <li class="tag">Algorithm design</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Tools &amp; Practices</h3>
+                            <ul class="tag-list">
+                                <li class="tag">Git</li>
+                                <li class="tag">GitHub</li>
+                                <li class="tag">Software testing</li>
+                                <li class="tag">UI design (Java, C#)</li>
+                                <li class="tag">Electronics</li>
+                                <li class="tag">Arduino</li>
+                                <li class="tag">Photography</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        <h2 data-scramble>Experience</h2>
-        <dl class="reveal">
-            <dt>Junior Software Engineer — SUVASTU PROPERTIES</dt>
-            <dd>3 Months (Ongoing, until December 2026)</dd>
-            <dd>
-                <ul>
-                    <li>Contributing to the development of a module within the company's ERP system, learning through hands-on work on a live, real-world codebase.</li>
-                    <li>Working alongside the engineering team to understand requirements, implement features, and resolve issues.</li>
-                    <li>Gaining practical experience with professional software development workflows, version control, and collaborative delivery.</li>
-                </ul>
-            </dd>
-            <dt>Volunteer &amp; Lead Photojournalist — IEEE AIUB Student Branch</dt>
-            <dd>Present</dd>
-            <dd>
-                <ul>
-                    <li>Contributed as an active volunteer in organizing and coordinating IEEE AIUB Student Branch activities.</li>
-                    <li>Documented branch activities through professional photography and photojournalism.</li>
-                    <li>Collaborated with the communications and media team to produce high-quality visuals.</li>
-                    <li>Demonstrated strong teamwork, time management, and communication skills.</li>
-                </ul>
-            </dd>
-        </dl>
+            <section class="panel reveal" aria-labelledby="research-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="research-title">Research</h2>
+                </div>
+                <div class="panel-body prose">
+                    <ul>
+                        <li>
+                            <strong>HumanAI-Bangla</strong> — Co-author of a dataset and benchmark for
+                            classifying human, AI-assisted and AI-generated Bangla social media text
+                            <span class="muted">(manuscript)</span>.
+                        </li>
+                        <li>
+                            <strong>Bangla E-Commerce Review Sentiment</strong> (CSC4233 NLP) — Compared
+                            preprocessing methods, text representations and classical classifiers on
+                            short Bangla reviews (BECS dataset).
+                        </li>
+                    </ul>
+                </div>
+            </section>
 
-        <hr>
+            <section class="panel reveal" aria-labelledby="courses-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="courses-title">Courses &amp; Certifications</h2>
+                </div>
+                <div class="panel-body prose">
+                    <ul>
+                        <li>IT Essentials — Cisco</li>
+                        <li>Algorithms, Part I — Coursera</li>
+                        <li>ChatGPT for Digital Marketing — Great Learning</li>
+                    </ul>
+                </div>
+            </section>
 
-        <h2 data-scramble>Technical Skills</h2>
-        <ul class="reveal">
-            <li>Windows 7/10/11, Microsoft Office 2003/2007/2010/2013.</li>
-            <li>MY SQL, ORACLE.</li>
-            <li>WEB DEVELOPMENT</li>
-            <li>SOFTWARE DEVELOPMENT.</li>
-            <li>Machine Learning &amp; AI: model training fundamentals, sentiment analysis, NLP concepts, algorithm design</li>
-            <li>Database Management Systems: Oracle 10g, SQL, Supabase</li>
-            <li>Web Development: MVC (PHP projects)</li>
-            <li>Object-Oriented Programming in Java</li>
-            <li>User Interface Design in Java and C# (.NET)</li>
-            <li>Understanding of basic electronics</li>
-            <li>Comfortable in C++, Python</li>
-            <li>Software development process and testing</li>
-            <li>Photography</li>
-        </ul>
+            <section class="panel reveal" aria-labelledby="professional-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="professional-title">Communication &amp; Professional Skills</h2>
+                </div>
+                <div class="panel-body prose">
+                    <ul>
+                        <li>Fluent in Bangla and English — verbal and written.</li>
+                        <li>Public speaking and multimedia presentation.</li>
+                        <li>Works independently and in collaborative teams.</li>
+                        <li>Comfortable delivering under pressure and to deadlines.</li>
+                    </ul>
+                    <p><a href="/experience.html#references">See professional references →</a></p>
+                </div>
+            </section>
 
-        <hr>
+            <%- await include('partials/cv-cta', { heading: 'Prefer it as a document?', note: 'Education, experience, research and skills in one file.' }) %>
 
-        <h2 data-scramble>Specialized</h2>
-        <ul class="reveal">
-            <li>Trained in applying machine learning concepts and workflows to practical, self-directed AI/ML projects.</li>
-            <li>Proficient in C++ and JavaScript, with hands-on experience building interfaces and websites.</li>
-            <li>Experienced with GitHub for version control and collaborative team projects.</li>
-        </ul>
-
-        <hr>
-
-        <h2 data-scramble>Communication &amp; Professional Skills</h2>
-        <ul class="reveal">
-            <li>Fluent in Bangla and English — both verbal and written</li>
-            <li>Skilled in public speaking and multimedia presentation</li>
-            <li>Have the ability to work independently as well as in a team.</li>
-            <li>Have the ability to work under pressure/any circumstances</li>
-        </ul>
-
-        <hr>
-
-        <h2 data-scramble>Additional Courses</h2>
-        <ul class="reveal">
-            <li>IT Essentials — Cisco</li>
-            <li>ChatGPT for Digital Marketing — Great Learning</li>
-            <li>Algorithms, Part I — Coursera</li>
-        </ul>
-
-        <hr>
-
-        <h2 data-scramble>Reference</h2>
-        <ul class="reveal">
-            <li>Will be provided upon request.</li>
-        </ul>
-
-        <hr>
-
-        <%- await include('partials/cv-cta', { heading: 'Prefer it as a PDF?', note: 'Everything on this page — education, experience and skills — in one file.' }) %>
+        </div>
     </main>
 
     <%- await include('partials/footer') %>

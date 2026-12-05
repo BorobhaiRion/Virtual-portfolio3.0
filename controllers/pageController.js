@@ -9,6 +9,7 @@ const PAGE_VIEWS = {
     home: 'index',
     about: 'about',
     works: 'works',
+    experience: 'experience',
     lineFollower: 'linefollower',
     loading: 'loading',
     notFound: '404',

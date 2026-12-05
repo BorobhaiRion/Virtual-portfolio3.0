@@ -1,18 +1,25 @@
 <%- await include('partials/head', { title: '404 Not Found', description: 'The requested URL was not found on this server.' }) %>
 <body>
 
-    <%- await include('partials/preloader') %>
+    <%- await include('partials/navbar', { active: '' }) %>
 
-    <main id="main" class="wrap" tabindex="-1">
-        <h1>Not Found</h1>
-
-        <p>The requested URL was not found on this server.</p>
-
-        <hr>
-
-        <address>Apache/2.4.41 (Unix) Server at borobhairion.github.io Port 80</address>
-
-        <p><a href="/" data-cursor="open">Return to the home page</a></p>
+    <main id="main" class="page" tabindex="-1">
+        <div class="frame">
+            <section class="panel reveal">
+                <div class="empty-state">
+                    <p class="code">Error 404</p>
+                    <h1>Not Found</h1>
+                    <p class="hero-role">The requested URL was not found on this server.</p>
+                    <div class="btn-row">
+                        <a class="btn btn-primary" href="/">
+                            <%- await include('partials/icon', { name: 'arrow-up-right' }) %>
+                            <span>Return to the home page</span>
+                        </a>
+                        <a class="btn" href="/works.html">Browse works</a>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <%- await include('partials/footer') %>

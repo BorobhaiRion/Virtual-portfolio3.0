@@ -9,6 +9,7 @@
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/about", "destination": "/about.html", "permanent": true },
     { "source": "/works", "destination": "/works.html", "permanent": true },
+    { "source": "/experience", "destination": "/experience.html", "permanent": true },
     { "source": "/linefollower", "destination": "/linefollower.html", "permanent": true },
     { "source": "/loading", "destination": "/loading.html", "permanent": true }
   ]

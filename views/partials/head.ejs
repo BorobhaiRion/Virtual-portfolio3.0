@@ -4,9 +4,18 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#f4f4ef">
-    <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Portfolio of Md Foize Khan Rion — developer, photographer and maker.' %>">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Portfolio of Md Foize Khan Rion — computer science student, software engineer and photojournalist.' %>">
     <title><%= title %></title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= typeof description !== 'undefined' ? description : 'Portfolio of Md Foize Khan Rion — computer science student, software engineer and photojournalist.' %>">
+    <meta property="og:image" content="/assets/R1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='600' fill='%23fafafa' text-anchor='middle'%3EFR%3C/text%3E%3C/svg%3E">
 
     <%# Resolve the theme before first paint so there is never a flash of the
         wrong palette: an explicit choice from localStorage wins, otherwise we
@@ -28,17 +37,15 @@
             root.setAttribute('data-theme', theme);
             var meta = document.querySelector('meta[name="theme-color"]');
             if (meta) {
-                meta.setAttribute('content', theme === 'dark' ? '#07110b' : '#f4f4ef');
+                meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#ffffff');
             }
 
-            /* Every page — the home page first of all — must open at the very
-               top: no restored scroll position, no replayed anchor scroll. */
+            /* Every page must open at the very top: no restored scroll position. */
             if ('scrollRestoration' in history) {
                 history.scrollRestoration = 'manual';
             }
 
             window.addEventListener('load', function () {
-                /* Honour a real #anchor (the skip link), reset everything else. */
                 if (window.location.hash) return;
                 var previous = root.style.scrollBehavior;
                 root.style.scrollBehavior = 'auto';
@@ -48,5 +55,8 @@
         })();
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="/css/site.css">
 </head>

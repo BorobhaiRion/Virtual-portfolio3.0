@@ -4,15 +4,11 @@
  * Fetches every route over HTTP and checks that
  *   - "/" is the home page, and /index, /home and /index.html resolve to it,
  *   - every page answers 200 and unknown URLs answer 404 with the custom page,
- *   - the key text of the ORIGINAL site is still present, in the original order,
+ *   - the key text of each page is present, and ordered markers appear in order,
  *   - heading structure (one h1 per page), image alt text and internal links,
- *   - the animation/overlay CSS can never hide content or block pointer events.
+ *   - the cursor/reveal CSS can never hide content or block pointer events.
  *
  *   npm run build && npm run verify
- *
- * Options:
- *   --base-url=https://example.com   test a deployed site instead of dist/
- *   --port=4173                      port for the temporary local server
  */
 const http = require('http');
 const fs = require('fs');
@@ -23,121 +19,145 @@ const DIST = path.join(ROOT, 'dist');
 
 /* ------------------------------------------------------------------ content */
 
-/** Text that must exist on each page, in the order it must appear. */
+/** Text that must exist on each page. `texts` is order-sensitive; `contains` is not. */
 const EXPECTED = {
     '/': {
         h1: 1,
-        title: 'Virtual-portfolio3.0',
+        title: 'Md Foize Khan Rion — Software Engineer & CS Student',
         texts: [
             'Md Foize Khan Rion',
-            'I am a passionate and dedicated developer eager to bring innovative solutions to the tech industry.',
-            'My goal is to leverage my technical skills, creativity, and PR knowledge to deliver exceptional results and grow as a developer.',
-            'Thank you',
-            'Skills & Technologies',
-            '/assets/js.png',
-            '/assets/message.png',
-            '/assets/c.png',
-            '/assets/github.png',
-            '/assets/word.png',
-            '/assets/excel.png',
-            '/assets/java.png',
-            '/assets/python.png',
-            '/assets/css-3.png',
-            '/assets/html-5.png',
-            'Contact Information',
-            '+880 1790799857',
-            'mailto:rion801@gmail.com',
-            'rion801@gmail.com',
-            'https://borobhairion.github.io/photons--/',
-            'Photography/Borobhairion',
+            'Computer Science Student',
+            'Overview',
+            'Junior Software Engineer',
+            'Suvastu Properties',
+            'CGPA 3.58',
             'Bashundhara R/A, Dhaka',
-            'linkedin.com/in/rionkhan801',
-            'github.com/BorobhaiRion'
+            'rion801@gmail.com',
+            '+880 1790799857',
+            'Social Links',
+            'LinkedIn',
+            'GitHub',
+            'Photons',
+            'About',
+            'Skills & Technologies',
+            'Languages',
+            'Featured Projects',
+            'UniCircle',
+            'Zengg Cafe',
+            'AquaAlert',
+            'Experience',
+            'Intern – Software Developer',
+            'IEEE AIUB Student Branch',
+            'Download CV'
+        ],
+        contains: [
+            '/assets/R1.jpg',
+            '/Md_Foize_Khan_Rion_CV.docx',
+            'mailto:rion801@gmail.com',
+            'https://www.linkedin.com/in/rionkhan801/',
+            'https://borobhairion.github.io/Unicircle/',
+            'https://github.com/BorobhaiRion/AquAlert'
         ]
     },
     '/about.html': {
         h1: 1,
-        title: 'About Me - Md Foize Khan Rion',
+        title: 'About — Md Foize Khan Rion',
         texts: [
             'About Me',
-            'Personal Statement',
+            'Professional Summary',
+            'CGPA 3.58 / 4.00',
             'Education',
-            'Bachelor of Computer Science',
+            'BSc in Computer Science & Engineering',
             'American International University-Bangladesh',
-            'Cumulative GPA: 3.71/4.00',
-            'Hamidpur Al-Hera college',
-            'Cumulative GPA: 4.98/5.00',
-            'Jashore zilla School',
-            'Cumulative GPA: 4.72/5.00',
-            'Experience',
-            'Junior Software Engineer — SUVASTU PROPERTIES',
-            '3 Months (Ongoing, until December 2026)',
-            'Volunteer & Lead Photojournalist — IEEE AIUB Student Branch',
+            'Hamidpur Al-Hera College',
+            'Jashore Zilla School',
             'Technical Skills',
-            'Windows 7/10/11, Microsoft Office 2003/2007/2010/2013.',
-            'MY SQL, ORACLE.',
-            'WEB DEVELOPMENT',
-            'SOFTWARE DEVELOPMENT.',
-            'Machine Learning & AI: model training fundamentals, sentiment analysis, NLP concepts, algorithm design',
-            'Database Management Systems: Oracle 10g, SQL, Supabase',
-            'Web Development: MVC (PHP projects)',
-            'Object-Oriented Programming in Java',
-            'User Interface Design in Java and C# (.NET)',
-            'Understanding of basic electronics',
-            'Comfortable in C++, Python',
-            'Software development process and testing',
-            'Photography',
-            'Specialized',
-            'Trained in applying machine learning concepts',
-            'Communication &amp; Professional Skills',
+            'Languages',
+            'Web & Databases',
+            'Machine Learning & AI',
+            'Tools & Practices',
+            'Research',
+            'HumanAI-Bangla',
+            'Bangla E-Commerce Review Sentiment',
+            'Courses & Certifications',
+            'IT Essentials',
+            'Algorithms, Part I',
+            'ChatGPT for Digital Marketing',
+            'Communication & Professional Skills',
             'Fluent in Bangla and English',
-            'Skilled in public speaking and multimedia presentation',
-            'Have the ability to work independently as well as in a team.',
-            'Have the ability to work under pressure/any circumstances',
-            'Additional Courses',
-            'IT Essentials — Cisco',
-            'Algorithms, Part I — Coursera',
-            'Reference',
-            'Will be provided upon request.'
-        ]
+            'See professional references'
+        ],
+        contains: ['/Md_Foize_Khan_Rion_CV.docx']
     },
     '/works.html': {
         h1: 1,
-        title: 'My Works',
+        title: 'Works — Md Foize Khan Rion',
         texts: [
             'My Works',
-            '/assets/game.png',
-            'https://borobhaiRion.itch.io/beginner-worrior',
-            'Beginner Warrior (Game)',
-            '/assets/photons.png',
-            'https://borobhaiRion.github.io/photons--/',
-            'Photons (Photography Website)',
-            '/assets/projects/line-follower.jpeg',
-            '/linefollower.html',
+            'Projects',
+            'UniCircle',
+            'AquaAlert',
+            'Zengg Cafe',
+            'Webtech Group 4',
+            'Photons',
+            'Beginner Warrior',
             'Arduino Line Follower Robot',
-            'https://borobhairion.github.io/Virtual-portfolio3.0/works.html',
-            'Developed a responsive personal portfolio website showcasing projects, skills, and experience.',
-            'https://github.com/BorobhaiRion/Webtech-Group-4',
-            'Built an interactive university e-commerce website using PHP, SQL, JavaScript, HTML, and CSS, applying MVC architecture.',
+            'Virtual Portfolio 3.0',
+            'Arduino Autonomous System',
+            'HumanAI-Bangla',
+            'Bangla E-Commerce Review Sentiment'
+        ],
+        contains: [
+            'https://borobhairion.github.io/Unicircle/',
+            'https://github.com/BorobhaiRion/AquAlert',
             'https://zenggcafe.netlify.app',
-            'Developed a cafe management system with automated pricing and menu management, customer feedback integration, and a custom React/Supabase dashboard.'
+            'https://github.com/BorobhaiRion/Webtech-Group-4',
+            '/linefollower.html'
+        ]
+    },
+    '/experience.html': {
+        h1: 1,
+        title: 'Experience — Md Foize Khan Rion',
+        texts: [
+            'Experience',
+            'Professional Experience',
+            'Intern – Software Developer',
+            'Sep 3, 2026 — Dec 3, 2026',
+            'Suvastu Properties Ltd.',
+            'Volunteer & Lead Photojournalist',
+            'IEEE AIUB Student Branch',
+            'AIUB Photography Club',
+            'Education',
+            'BSc in Computer Science & Engineering',
+            'References',
+            'Nadim Shahriar',
+            'Sirajum Munira Shifat',
+            'Md. Rashedul Hossain',
+            'Referral Letter'
+        ],
+        contains: [
+            '/suvasstu%20intern%20-ref%20.jpeg',
+            'mailto:n_shahriar@grameenphone.com',
+            'mailto:munirasirajum@aiub.edu',
+            'mailto:hrd@suvastu.com',
+            'data-lightbox-src',
+            '/Md_Foize_Khan_Rion_CV.docx'
         ]
     },
     '/linefollower.html': {
         h1: 1,
-        title: 'Arduino Line Follower Robot - Md Foize Khan Rion',
+        title: 'Arduino Line Follower Robot — Md Foize Khan Rion',
         texts: [
             'Arduino Line Follower Robot',
             'Project Overview',
-            'An autonomous ground robot built on Arduino UNO that follows a black line using 3 IR sensors',
-            'Project Plan &amp; Logic',
+            'An autonomous ground robot built on Arduino UNO',
+            'Project Plan & Logic',
             '/assets/projects/line-follower-plan.png',
-            'Hardware',
+            'Hardware & Concepts',
             'Arduino UNO',
             'L298N Motor Driver',
             '3-channel IR Sensor Array',
             'DC Gear Motors',
-            'Key Concepts',
             'Proportional control',
             'PWM motor speed',
             'Digital sensor reading',
@@ -146,7 +166,8 @@ const EXPECTED = {
             'int baseSpeed = 45;',
             'float Kp = 40;',
             'void stopMotors()'
-        ]
+        ],
+        contains: ['/assets/projects/line-follower.jpeg']
     },
     '/404.html': {
         h1: 1,
@@ -155,12 +176,14 @@ const EXPECTED = {
             'Not Found',
             'The requested URL was not found on this server.',
             'Return to the home page'
-        ]
+        ],
+        contains: []
     },
     '/loading.html': {
         h1: 0,
         title: 'Loading...',
-        texts: ['id="loader"']
+        texts: [],
+        contains: ['id="loader"']
     }
 };
 
@@ -171,6 +194,7 @@ const HOME_ALIASES = ['/index', '/home', '/index.html'];
 const PAGE_ALIASES = {
     '/about': '/about.html',
     '/works': '/works.html',
+    '/experience': '/experience.html',
     '/linefollower': '/linefollower.html',
     '/loading': '/loading.html'
 };
@@ -272,24 +296,24 @@ async function verifyPage(base, route) {
     const html = res.body;
 
     check(route, 'HTTP 200', res.status === 200, 'got ' + res.status);
-    check(route, 'title', hasText(html, '<title>' + spec.title + '</title>'), spec.title);
+    check(route, 'title',
+        html.indexOf('<title>' + spec.title + '</title>') !== -1 ||
+        html.indexOf('<title>' + escapeHtml(spec.title) + '</title>') !== -1,
+        spec.title);
 
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     check(route, 'h1 count = ' + spec.h1, h1Count === spec.h1, 'found ' + h1Count);
 
-    const missing = spec.texts.filter(function (text) { return !hasText(html, text); });
+    const required = spec.texts.concat(spec.contains || []);
+    const missing = required.filter(function (text) { return !hasText(html, text); });
     check(
         route,
-        'content items (' + spec.texts.length + ')',
+        'content items (' + required.length + ')',
         missing.length === 0,
         missing.length ? 'missing: ' + missing.join(' | ') : ''
     );
 
-    // Section order: the markers must form a subsequence of the document, i.e.
-    // each one is found at or after the previous one. Repeated markers (an
-    // image that also appears in data-preview, a name that also appears in the
-    // meta description) are matched at their next occurrence, which is how a
-    // reader actually meets them.
+    // Ordered markers must form a subsequence of the document.
     let inOrder = true;
     let previous = -1;
     let orderedDetail = '';
@@ -356,8 +380,10 @@ async function verifyHomeIsFirst(base) {
 
     for (const from of Object.keys(PAGE_ALIASES)) {
         const followed = await request(base + from, 5);
+        const target = EXPECTED[PAGE_ALIASES[from]];
+        const marker = (target.texts && target.texts[0]) || (target.contains && target.contains[0]) || '';
         check(from, 'resolves to ' + PAGE_ALIASES[from],
-            followed.status === 200 && hasText(followed.body, EXPECTED[PAGE_ALIASES[from]].texts[0]),
+            followed.status === 200 && hasText(followed.body, marker),
             'status ' + followed.status);
     }
 }
@@ -368,7 +394,7 @@ async function verifyNotFound(base) {
     check('/definitely-not-a-page', 'custom 404 content',
         hasText(res.body, 'The requested URL was not found on this server.'));
     check('/definitely-not-a-page', '404 is not the home page',
-        !hasText(res.body, 'I am a passionate and dedicated developer'));
+        !hasText(res.body, 'Computer Science Student'));
 }
 
 function verifyCss() {
@@ -379,19 +405,18 @@ function verifyCss() {
     }
     const css = fs.readFileSync(cssPath, 'utf8');
 
-    ['#preloader', '.fx-layer', '.cursor-dot', '.hover-preview'].forEach(function (selector) {
+    ['.cursor-dot', '.cursor-ring'].forEach(function (selector) {
         const block = ruleBlock(css, selector);
         check('css', selector + ' never blocks pointer events',
             !!block && /pointer-events:\s*none/.test(block),
             block === null ? 'rule not found' : '');
     });
 
-    // Content is only hidden once JavaScript arms the reveals, and the armed
-    // state is undone again for reduced-motion visitors.
+    // Content is only hidden once JavaScript arms the reveals.
     const armed = ruleBlock(css, '.reveals-armed .reveal') || '';
     check('css', 'reveals hidden only when armed by JS', /opacity:\s*0/.test(armed));
     check('css', 'reduced-motion override present', /prefers-reduced-motion:\s*reduce/.test(css));
-    check('css', 'overlay layer present', /fx-layer/.test(css));
+    check('css', 'lightbox cannot block clicks when closed', /\.lightbox\s*\{[^}]*display:\s*none/.test(css));
 }
 
 async function main() {

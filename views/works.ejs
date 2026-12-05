@@ -1,58 +1,207 @@
-<%- await include('partials/head', { title: 'My Works', description: 'Projects by Md Foize Khan Rion — games, photography and robotics.' }) %>
+<%- await include('partials/head', { title: 'Works — Md Foize Khan Rion', description: 'Selected projects by Md Foize Khan Rion across full-stack web, embedded systems and research.' }) %>
 <body>
-
-    <%- await include('partials/preloader') %>
 
     <%- await include('partials/navbar', { active: 'works' }) %>
 
-    <main id="main" class="wrap" tabindex="-1">
-        <h1 data-scramble>My Works</h1>
+    <main id="main" class="page" tabindex="-1">
+        <div class="frame">
 
-        <table class="projects reveal">
-            <tbody>
-                <tr data-preview="/assets/game.png">
-                    <td>
-                        <a href="https://borobhaiRion.itch.io/beginner-worrior" target="_blank" rel="noopener" data-cursor="view">
-                            <img class="thumb" src="/assets/game.png" alt="Beginner Warrior game" width="640" height="400" loading="lazy" decoding="async">
+            <section class="panel reveal" aria-labelledby="works-title">
+                <div class="panel-body">
+                    <p class="eyebrow">Portfolio</p>
+                    <h1 class="panel-title" id="works-title">My Works</h1>
+                    <p class="hero-role">Selected projects across full-stack web, embedded systems and research.</p>
+                </div>
+            </section>
+
+            <div class="hatch-divider" aria-hidden="true"></div>
+
+            <section class="panel reveal" aria-labelledby="projects-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="projects-title">Projects</h2>
+                    <span class="panel-hint">10 selected</span>
+                </div>
+                <div class="panel-body">
+                    <div class="project-grid">
+
+                        <a class="project-card featured" href="https://borobhairion.github.io/Unicircle/" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">UC</span>
+                                <span class="cover-tag">Featured · Software Engineering</span>
+                            </div>
+                            <h3>UniCircle — The Unified Student Ecosystem <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                A secure, student-only platform integrating three core services:
+                                a marketplace for used items, an accommodation and roommate finder,
+                                and tutoring/learning support. Planned end-to-end with a full SRS,
+                                Scrum delivery plan, effort estimation and Figma UI/UX specification.
+                            </p>
+                            <div class="project-tech">
+                                <span>Requirements analysis</span>
+                                <span>UI/UX</span>
+                                <span>Scrum</span>
+                                <span>Web platform</span>
+                            </div>
                         </a>
-                    </td>
-                    <td>
-                        <a href="https://borobhaiRion.itch.io/beginner-worrior" target="_blank" rel="noopener" data-cursor="view">Beginner Warrior (Game)</a>
-                    </td>
-                </tr>
-                <tr data-preview="/assets/photons.png">
-                    <td>
-                        <a href="https://borobhaiRion.github.io/photons--/" target="_blank" rel="noopener" data-cursor="view">
-                            <img class="thumb" src="/assets/photons.png" alt="Photons photography website" width="640" height="400" loading="lazy" decoding="async">
+
+                        <a class="project-card" href="https://github.com/BorobhaiRion/AquAlert" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">AA</span>
+                                <span class="cover-tag">Competition · Team</span>
+                            </div>
+                            <h3>AquaAlert <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                Team project developed for the SSSolvio competition, Round 2,
+                                built around a practical water-safety problem.
+                            </p>
+                            <div class="project-tech">
+                                <span>Hackathon</span><span>Teamwork</span><span>Web</span>
+                            </div>
                         </a>
-                    </td>
-                    <td>
-                        <a href="https://borobhaiRion.github.io/photons--/" target="_blank" rel="noopener" data-cursor="view">Photons (Photography Website)</a>
-                    </td>
-                </tr>
-                <tr data-preview="/assets/projects/line-follower.jpeg">
-                    <td>
-                        <a href="/linefollower.html" data-cursor="view">
-                            <img class="thumb" src="/assets/projects/line-follower.jpeg" alt="Arduino line follower robot" width="640" height="400" loading="lazy" decoding="async">
+
+                        <a class="project-card" href="https://zenggcafe.netlify.app" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">ZC</span>
+                                <span class="cover-tag">React · Supabase</span>
+                            </div>
+                            <h3>Zengg Cafe <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                Cafe management system with automated pricing, menu management,
+                                customer feedback integration and a custom React/Supabase dashboard.
+                            </p>
+                            <div class="project-tech">
+                                <span>React</span><span>Supabase</span><span>Dashboard</span>
+                            </div>
                         </a>
-                    </td>
-                    <td>
-                        <a href="/linefollower.html" data-cursor="view">Arduino Line Follower Robot</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-                        <a href="https://github.com/BorobhaiRion/Webtech-Group-4" target="_blank" rel="noopener" data-cursor="view">Webtech Group 4</a> — Built an interactive university e-commerce website using PHP, SQL, JavaScript, HTML, and CSS, applying MVC architecture.
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-                        <a href="https://zenggcafe.netlify.app" target="_blank" rel="noopener" data-cursor="view">Zengg Cafe</a> — Developed a cafe management system with automated pricing and menu management, customer feedback integration, and a custom React/Supabase dashboard.
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <!-- Add more work items here as needed -->
+
+                        <a class="project-card" href="https://github.com/BorobhaiRion/Webtech-Group-4" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">W4</span>
+                                <span class="cover-tag">PHP · MVC</span>
+                            </div>
+                            <h3>Webtech Group 4 <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                University e-commerce website built with PHP, SQL, JavaScript,
+                                HTML and CSS, applying an MVC architecture.
+                            </p>
+                            <div class="project-tech">
+                                <span>PHP</span><span>SQL</span><span>MVC</span><span>JavaScript</span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" href="https://borobhairion.github.io/photons--/" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">PH</span>
+                                <span class="cover-tag">Photography</span>
+                            </div>
+                            <h3>Photons <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                A responsive photography portfolio with gallery, about and
+                                contact pages, published on GitHub Pages.
+                            </p>
+                            <div class="project-tech">
+                                <span>HTML</span><span>CSS</span><span>GitHub Pages</span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" href="https://borobhaiRion.itch.io/beginner-worrior" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">BW</span>
+                                <span class="cover-tag">Game</span>
+                            </div>
+                            <h3>Beginner Warrior <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                A playable game prototype published on itch.io, exploring game
+                                loops, level flow and player feedback.
+                            </p>
+                            <div class="project-tech">
+                                <span>Game design</span><span>Prototyping</span><span>itch.io</span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" href="/linefollower.html">
+                            <div class="project-cover">
+                                <span class="cover-mark">LF</span>
+                                <span class="cover-tag">Embedded · Arduino</span>
+                            </div>
+                            <h3>Arduino Line Follower Robot <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                Autonomous robot using three IR sensors, proportional control and
+                                an L298N motor driver, tuned from scratch.
+                            </p>
+                            <div class="project-tech">
+                                <span>Arduino UNO</span><span>PWM</span><span>Control</span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" href="https://borobhairion.github.io/Virtual-portfolio3.0/" target="_blank" rel="noopener">
+                            <div class="project-cover">
+                                <span class="cover-mark">V3</span>
+                                <span class="cover-tag">Web · This site</span>
+                            </div>
+                            <h3>Virtual Portfolio 3.0 <%- await include('partials/icon', { name: 'arrow-up-right' }) %></h3>
+                            <p class="project-desc">
+                                A responsive multi-page portfolio built with EJS, Express and
+                                Tailwind, with theme switching, routing and a command palette.
+                            </p>
+                            <div class="project-tech">
+                                <span>EJS</span><span>Express</span><span>Tailwind</span>
+                            </div>
+                        </a>
+
+                        <div class="project-card">
+                            <div class="project-cover">
+                                <span class="cover-mark">AS</span>
+                                <span class="cover-tag">Embedded · Arduino</span>
+                            </div>
+                            <h3>Arduino Autonomous System</h3>
+                            <p class="project-desc">
+                                Designed, built and programmed an Arduino-based autonomous system
+                                from scratch, working through hardware and software challenges.
+                            </p>
+                            <div class="project-tech">
+                                <span>Arduino</span><span>Electronics</span><span>Firmware</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-cover">
+                                <span class="cover-mark">RS</span>
+                                <span class="cover-tag">Research · NLP</span>
+                            </div>
+                            <h3>HumanAI-Bangla</h3>
+                            <p class="project-desc">
+                                Co-author of a dataset and benchmark for classifying human,
+                                AI-assisted and AI-generated Bangla social media text
+                                (manuscript).
+                            </p>
+                            <div class="project-tech">
+                                <span>NLP</span><span>Dataset</span><span>Benchmark</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-cover">
+                                <span class="cover-mark">BE</span>
+                                <span class="cover-tag">Research · NLP</span>
+                            </div>
+                            <h3>Bangla E-Commerce Review Sentiment</h3>
+                            <p class="project-desc">
+                                Compared preprocessing methods, text representations and classical
+                                classifiers on short Bangla reviews (BECS dataset) for CSC4233 NLP.
+                            </p>
+                            <div class="project-tech">
+                                <span>Sentiment analysis</span><span>Classifiers</span><span>Python</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <%- await include('partials/cv-cta', { heading: 'Want the project history in one file?', note: 'Download the CV for the full list alongside education and experience.' }) %>
+
+        </div>
     </main>
 
     <%- await include('partials/footer') %>

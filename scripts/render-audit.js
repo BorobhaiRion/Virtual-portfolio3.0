@@ -2,7 +2,7 @@
  * Rendered-DOM audit — drives headless Chrome over CDP against the built site.
  *
  * What it checks, in the browser rather than over HTTP:
- *   - "/" opens at scrollY 0 with the preloader and fx layer inert
+ *   - "/" opens at scrollY 0 with on-screen content visible
  *   - on-screen content is visible, off-screen reveals animate in on scroll
  *   - no horizontal overflow at 360 / 768 / 1280 / 1920 (fresh loads + resize)
  *   - prefers-reduced-motion and JS-disabled never hide content
@@ -53,7 +53,7 @@ function findChrome() {
     return candidates.find(function (p) { return fs.existsSync(p); }) || null;
 }
 
-const PAGES = ['/', '/about.html', '/works.html', '/linefollower.html'];
+const PAGES = ['/', '/about.html', '/works.html', '/experience.html', '/linefollower.html'];
 const WIDTHS = [360, 768, 1280, 1920];
 
 async function main() {
@@ -121,7 +121,7 @@ async function main() {
             if (await evalJs('document.readyState') === 'complete') break;
             await sleep(100);
         }
-        await sleep(2200); // preloader, scramble decode and first reveals
+        await sleep(1500); // let the first reveals settle
     }
     async function setViewport(width, height) {
         await send('Emulation.setDeviceMetricsOverride', {
@@ -166,8 +166,7 @@ async function main() {
 
     const first = await evalJs(`(function () {
         function visible(el) {
-            var s = getComputedStyle(el);
-            return parseFloat(s.opacity) > 0.99 && s.clipPath.indexOf('100%') === -1;
+            return parseFloat(getComputedStyle(el).opacity) > 0.99;
         }
         var h1 = document.querySelector('h1');
         var onScreen = [], offScreen = [];
@@ -180,9 +179,6 @@ async function main() {
             scrollY: window.scrollY,
             restoration: history.scrollRestoration,
             h1: h1.textContent.trim(),
-            preloaderPE: getComputedStyle(document.getElementById('preloader')).pointerEvents,
-            fxPE: getComputedStyle(document.querySelector('.fx-layer')).pointerEvents,
-            fxOpacity: getComputedStyle(document.querySelector('.fx-layer')).opacity,
             onScreenHidden: onScreen.filter(function (el) { return !visible(el); }).length,
             onScreenCount: onScreen.length,
             offScreenCount: offScreen.length,
@@ -193,22 +189,20 @@ async function main() {
 
     check('/ starts at scrollY 0', first.scrollY === 0, 'scrollY=' + first.scrollY);
     check('/ scrollRestoration is manual', first.restoration === 'manual', first.restoration);
-    check('/ h1 decodes to the name', first.h1 === 'Md Foize Khan Rion', first.h1);
+    check('/ h1 is the name', first.h1 === 'Md Foize Khan Rion', first.h1);
     check('/ on-screen reveals all visible', first.onScreenHidden === 0,
         first.onScreenHidden + ' hidden of ' + first.onScreenCount);
     check('/ off-screen reveals still armed for animation', first.offScreenCount > 0);
-    check('/ preloader never blocks clicks', first.preloaderPE === 'none', first.preloaderPE);
-    check('/ fx layer never blocks clicks', first.fxPE === 'none', first.fxPE);
-    check('/ fx layer invisible', first.fxOpacity === '0', first.fxOpacity);
     check('/ h1 not covered by an overlay', /H1/.test(first.topElement), first.topElement);
 
-    ['Md Foize Khan Rion', 'Thank you', 'Skills & Technologies', 'Contact Information', '+880 1790799857']
+    ['Md Foize Khan Rion', 'Computer Science Student', 'Skills & Technologies', 'Social Links', '+880 1790799857']
         .forEach(function (t) {
             check('/ renders "' + t + '"', first.text.indexOf(t) !== -1);
         });
-    check('/ content order: skills after thank-you, contact last',
-        first.text.indexOf('Skills & Technologies') > first.text.indexOf('Thank you') &&
-        first.text.indexOf('Contact Information') > first.text.indexOf('Skills & Technologies'));
+    check('/ content order: skills after about, projects after skills, experience last',
+        first.text.indexOf('Skills & Technologies') > first.text.indexOf('About') &&
+        first.text.indexOf('Featured Projects') > first.text.indexOf('Skills & Technologies') &&
+        first.text.indexOf('Intern – Software Developer') > first.text.indexOf('Featured Projects'));
 
     /* ----------------------------------- 2. scrolling reveals the rest of the page */
     console.log('\nReveals on scroll');
@@ -272,7 +266,7 @@ async function main() {
     check('reduced-motion: reveal styles never armed', !rm.armed);
     check('reduced-motion: cursor layer not created', !rm.cursor);
     check('reduced-motion: content readable',
-        rm.text.indexOf('Will be provided upon request.') !== -1);
+        rm.text.indexOf('Fluent in Bangla and English') !== -1);
     await send('Emulation.setEmulatedMedia', { features: [] });
 
     /* ------------------------------------------------------- 6. JS disabled */
@@ -291,7 +285,7 @@ async function main() {
     check('JS disabled: no hidden content', nojs.hidden === 0, String(nojs.hidden));
     check('JS disabled: reveal styles never armed', !nojs.armed);
     check('JS disabled: intro present',
-        nojs.text.indexOf('I am a passionate and dedicated developer') !== -1);
+        nojs.text.indexOf('I am a Computer Science and Engineering student') !== -1);
     check('JS disabled: skills present', nojs.text.indexOf('Skills & Technologies') !== -1);
     check('JS disabled: h1 present', nojs.h1 === 'Md Foize Khan Rion', nojs.h1);
     await send('Emulation.setScriptExecutionDisabled', { value: false });
@@ -300,7 +294,7 @@ async function main() {
     console.log('\nThemes');
     for (const theme of ['light', 'dark']) {
         await navigate(base + '/');
-        await evalJs("window.RetroTheme && window.RetroTheme.set('" + theme + "')");
+        await evalJs("window.SiteTheme && window.SiteTheme.set('" + theme + "')");
         await sleep(1400); // colours cross-fade over 0.3s
         const c = await evalJs(`(function () {
             function lum(c) {
@@ -321,7 +315,6 @@ async function main() {
             var body = document.body;
             var link = document.querySelector('main a') || document.querySelector('a');
             var footer = document.querySelector('.site-footer');
-            var counter = document.querySelector('.counter');
             var onScreen = [];
             Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) {
                 var r = el.getBoundingClientRect();
@@ -339,7 +332,6 @@ async function main() {
                 body: ratio(getComputedStyle(body).color, bgOf(body)),
                 link: link ? ratio(getComputedStyle(link).color, bgOf(link)) : null,
                 footer: footer ? ratio(getComputedStyle(footer).color, bgOf(footer)) : null,
-                counter: counter ? ratio(getComputedStyle(counter).color, bgOf(counter)) : null,
                 hidden: hidden,
                 imageCount: imgs.length,
                 brokenImages: broken,
@@ -351,13 +343,11 @@ async function main() {
         check(theme + ': body text contrast AA (' + c.body.toFixed(2) + ')', c.body >= 4.5);
         check(theme + ': link contrast AA (' + (c.link || 0).toFixed(2) + ')', c.link >= 4.5);
         check(theme + ': footer text contrast AA (' + (c.footer || 0).toFixed(2) + ')', c.footer >= 4.5);
-        check(theme + ': visitor counter contrast AA (' + (c.counter || 0).toFixed(2) + ')',
-            c.counter === null || c.counter >= 4.5);
         check(theme + ': nothing hidden above the fold', c.hidden === 0, String(c.hidden));
         check(theme + ': images loaded (' + c.imageCount + ')', c.brokenImages.length === 0, c.brokenImages.join(', '));
         check(theme + ': content order intact',
-            c.text.indexOf('Skills & Technologies') > c.text.indexOf('Thank you') &&
-            c.text.indexOf('Contact Information') > c.text.indexOf('Skills & Technologies'));
+            c.text.indexOf('Skills & Technologies') > c.text.indexOf('About') &&
+            c.text.indexOf('Featured Projects') > c.text.indexOf('Skills & Technologies'));
     }
 
     /* --------------------------------------------------------------- 8. 404 */
@@ -374,7 +364,8 @@ async function main() {
         '/index.html': 'Md Foize Khan Rion',
         '/home': 'Md Foize Khan Rion',
         '/about': 'About Me',
-        '/works': 'My Works'
+        '/works': 'My Works',
+        '/experience': 'Experience'
     };
     for (const alias of Object.keys(aliasExpect)) {
         await navigate(base + alias);

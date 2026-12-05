@@ -1,25 +1,51 @@
 <%
-  /* Pass `active` as one of: 'home' | 'about' | 'works' to mark the current page.
-     Every link that existed before is still here — only the presentation changed. */
+  /* Pass `active` as one of: 'home' | 'about' | 'works' | 'experience'. */
   const navLinks = [
-    { href: '/',         label: 'Home',  key: 'home'  },
-    { href: '/about.html', label: 'About', key: 'about' },
-    { href: '/works.html', label: 'Works', key: 'works' }
+    { href: '/',            label: 'Home',       key: 'home'       },
+    { href: '/about.html',  label: 'About',      key: 'about'      },
+    { href: '/works.html',  label: 'Works',      key: 'works'      },
+    { href: '/experience.html', label: 'Experience', key: 'experience' }
   ];
   const current = typeof active !== 'undefined' ? active : '';
 %>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="topbar">
-    <nav aria-label="Main navigation">
-        <% navLinks.forEach(function (link) { %>
-        <a href="<%= link.href %>" data-cursor="open"<% if (current === link.key) { %> aria-current="page"<% } %>><%= link.label %></a>
-        <% }); %>
-    </nav>
-    <div class="tools">
-        <a href="https://github.com/BorobhaiRion?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub profile" data-cursor="open">GitHub</a>
-        <a href="https://www.linkedin.com/in/rionkhan801/" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-cursor="open">LinkedIn</a>
-        <button id="theme-toggle" class="theme-switch" type="button" aria-label="Toggle colour theme">[ <span data-mode="light">light</span> | <span data-mode="dark">dark</span> ]</button>
-        <button id="palette-open" class="palette-btn" type="button" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog">[ Ctrl+K ]</button>
+<header class="site-header" id="site-header" data-affix="false">
+    <div class="header-inner">
+        <a class="brand" href="/" aria-label="Md Foize Khan Rion — home">
+            <span class="brand-mark" aria-hidden="true">FR</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+            <% navLinks.forEach(function (link) { %>
+            <a href="<%= link.href %>"<% if (current === link.key) { %> aria-current="page"<% } %>><%= link.label %></a>
+            <% }); %>
+        </nav>
+
+        <div class="header-tools">
+            <button id="palette-open" class="icon-btn search-btn" type="button" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+                <%- await include('icon', { name: 'search', size: 15 }) %>
+                <kbd>Ctrl K</kbd>
+            </button>
+
+            <a class="icon-btn" href="https://github.com/BorobhaiRion" target="_blank" rel="noopener" aria-label="GitHub profile">
+                <%- await include('icon', { name: 'github' }) %>
+            </a>
+
+            <button id="theme-toggle" class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
+                <span class="icon-sun"><%- await include('icon', { name: 'sun' }) %></span>
+                <span class="icon-moon"><%- await include('icon', { name: 'moon' }) %></span>
+            </button>
+
+            <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+                <%- await include('icon', { name: 'menu' }) %>
+            </button>
+        </div>
     </div>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+        <% navLinks.forEach(function (link) { %>
+        <a href="<%= link.href %>"<% if (current === link.key) { %> aria-current="page"<% } %>><%= link.label %></a>
+        <% }); %>
+        <a href="/experience.html#references">References</a>
+    </nav>
 </header>
-<hr>

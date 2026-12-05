@@ -1,52 +1,103 @@
-<%- await include('partials/head', { title: 'Arduino Line Follower Robot - Md Foize Khan Rion', description: 'An autonomous Arduino UNO line follower robot using 3 IR sensors, proportional control and an L298N motor driver.' }) %>
+<%- await include('partials/head', { title: 'Arduino Line Follower Robot — Md Foize Khan Rion', description: 'An autonomous Arduino UNO line follower robot using 3 IR sensors, proportional control and an L298N motor driver.' }) %>
 <body>
-
-    <%- await include('partials/preloader') %>
 
     <%- await include('partials/navbar', { active: 'works' }) %>
 
-    <main id="main" class="wrap" tabindex="-1">
-        <h1 data-scramble>Arduino Line Follower Robot</h1>
+    <main id="main" class="page" tabindex="-1">
+        <div class="frame">
 
-        <hr>
+            <section class="panel reveal" aria-labelledby="project-title">
+                <div class="panel-body">
+                    <p class="eyebrow"><a href="/works.html">Works</a> / Embedded systems</p>
+                    <h1 class="panel-title" id="project-title">Arduino Line Follower Robot</h1>
+                    <p class="hero-role">Autonomous navigation · 3 IR sensors · proportional control</p>
+                </div>
+            </section>
 
-        <img class="reveal" src="/assets/projects/line-follower.jpeg" alt="Arduino line follower robot" width="960" height="720" fetchpriority="high" decoding="async" style="border:1px solid var(--border);padding:3px;background:var(--panel)">
+            <div class="hatch-divider" aria-hidden="true"></div>
 
-        <h2 data-scramble>Project Overview</h2>
-        <p class="reveal">
-            An autonomous ground robot built on Arduino UNO that follows a black line using 3 IR sensors and a proportional control algorithm. The robot uses a dual-mode navigation system — smooth proportional correction for straight paths and gentle curves, and an aggressive pivot-and-lock mechanism for sharp turns that stops momentum before pivoting until the line is reacquired. Motor drive is handled via an L298N H-bridge with independently PWM-controlled wheels. The firmware was iteratively tuned from scratch, resolving real hardware challenges including non-PWM pin conflicts, bare IR sensor detection limits, motor direction mismatches, and standalone battery power stability.
-        </p>
+            <section class="panel reveal" aria-labelledby="overview-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="overview-title">Project Overview</h2>
+                </div>
+                <div class="panel-body">
+                    <figure class="project-figure">
+                        <img src="/assets/projects/line-follower.jpeg" alt="Arduino line follower robot" width="960" height="720" fetchpriority="high" decoding="async">
+                    </figure>
+                    <div class="prose">
+                        <p>
+                            An autonomous ground robot built on Arduino UNO that follows a black
+                            line using 3 IR sensors and a proportional control algorithm. The robot
+                            uses a dual-mode navigation system — smooth proportional correction for
+                            straight paths and gentle curves, and an aggressive pivot-and-lock
+                            mechanism for sharp turns that stops momentum before pivoting until the
+                            line is reacquired.
+                        </p>
+                        <p>
+                            Motor drive is handled via an L298N H-bridge with independently
+                            PWM-controlled wheels. The firmware was iteratively tuned from scratch,
+                            resolving real hardware challenges including non-PWM pin conflicts, bare
+                            IR sensor detection limits, motor direction mismatches, and standalone
+                            battery power stability.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
-        <hr>
+            <section class="panel reveal" aria-labelledby="plan-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="plan-title">Project Plan &amp; Logic</h2>
+                </div>
+                <div class="panel-body">
+                    <figure class="project-figure">
+                        <img src="/assets/projects/line-follower-plan.png" alt="Robot navigation plan" width="960" height="720" loading="lazy" decoding="async">
+                    </figure>
+                    <div class="prose">
+                        <p>
+                            The navigation logic is designed to handle both smooth tracking and
+                            aggressive recovery. By analysing the sensor array input, the robot can
+                            differentiate between slight drifts and sharp 90-degree turns, adjusting
+                            motor speeds dynamically to maintain its path.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
-        <h2 data-scramble>Project Plan &amp; Logic</h2>
-        <img class="reveal" src="/assets/projects/line-follower-plan.png" alt="Robot navigation plan" width="960" height="720" loading="lazy" decoding="async" style="border:1px solid var(--border);padding:3px;background:var(--panel)">
-        <p class="reveal">
-            The navigation logic is designed to handle both smooth tracking and aggressive recovery. By analyzing the sensor array input, the robot can differentiate between slight drifts and sharp 90-degree turns, adjusting motor speeds dynamically to maintain its path.
-        </p>
+            <section class="panel reveal" aria-labelledby="hardware-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="hardware-title">Hardware &amp; Concepts</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="skill-groups">
+                        <div class="skill-group">
+                            <h3>Hardware</h3>
+                            <ul class="tag-list">
+                                <li class="tag">Arduino UNO</li>
+                                <li class="tag">L298N Motor Driver</li>
+                                <li class="tag">3-channel IR Sensor Array</li>
+                                <li class="tag">DC Gear Motors</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Key Concepts</h3>
+                            <ul class="tag-list">
+                                <li class="tag">Proportional control</li>
+                                <li class="tag">PWM motor speed</li>
+                                <li class="tag">Digital sensor reading</li>
+                                <li class="tag">Autonomous navigation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        <hr>
-
-        <h2 data-scramble>Hardware</h2>
-        <ul class="reveal">
-            <li>Arduino UNO</li>
-            <li>L298N Motor Driver</li>
-            <li>3-channel IR Sensor Array</li>
-            <li>DC Gear Motors</li>
-        </ul>
-
-        <h2 data-scramble>Key Concepts</h2>
-        <ul class="reveal">
-            <li>Proportional control</li>
-            <li>PWM motor speed</li>
-            <li>Digital sensor reading</li>
-            <li>Autonomous navigation</li>
-        </ul>
-
-        <hr>
-
-        <h2 data-scramble>Source Code</h2>
-        <pre tabindex="0"><code>// ======================
+            <section class="panel reveal" aria-labelledby="code-title">
+                <div class="panel-head">
+                    <h2 class="panel-title" id="code-title">Source Code</h2>
+                    <span class="panel-hint">Arduino C++</span>
+                </div>
+                <div class="panel-body">
+                    <pre class="code-block" tabindex="0"><code>// ======================
 // MOTORS &amp; SENSORS
 // ======================
 const int IN1 = 11; const int IN2 = 10;
@@ -145,6 +196,25 @@ void stopMotors() {
   digitalWrite(IN1, LOW); digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW); digitalWrite(IN4, LOW);
 }</code></pre>
+                </div>
+            </section>
+
+            <section class="panel reveal" aria-labelledby="back-title">
+                <div class="panel-body">
+                    <div class="btn-row">
+                        <a class="btn" href="/works.html">
+                            <%- await include('partials/icon', { name: 'folder' }) %>
+                            <span>Back to works</span>
+                        </a>
+                        <a class="btn btn-primary" href="/Md_Foize_Khan_Rion_CV.docx" download>
+                            <%- await include('partials/icon', { name: 'download' }) %>
+                            <span>Download CV</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
     </main>
 
     <%- await include('partials/footer') %>
