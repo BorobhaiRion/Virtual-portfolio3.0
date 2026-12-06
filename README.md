@@ -119,7 +119,7 @@ Suggested tables (`works`, `messages`) are documented in `models/index.js`.
   so the rails, dividers, cursor and accents all follow the active theme.
 - Fonts are IBM Plex Sans, IBM Plex Mono and Caveat, loaded from Google Fonts
   in `partials/head.ejs`; system fallbacks keep the page usable offline.
-- The CV lives at `public/Md_Foize_Khan_Rion_CV.pdf`, references are listed in
+- The CV lives at `public/Md_Foize_Khan.pdf`, references are listed in
   `public/references.txt`, and the Suvastu referral letter is shown on
   `/experience.html`.
 - The old root-level `.html` files, `styles/`, `scripts/` and `new project/`

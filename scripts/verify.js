@@ -52,7 +52,7 @@ const EXPECTED = {
         ],
         contains: [
             '/assets/R1.jpg',
-            '/Md_Foize_Khan_Rion_CV.pdf',
+            '/Md_Foize_Khan.pdf',
             'mailto:rion801@gmail.com',
             'https://www.linkedin.com/in/rionkhan801/',
             'https://borobhairion.github.io/Unicircle/',
@@ -81,13 +81,13 @@ const EXPECTED = {
             'Bangla E-Commerce Review Sentiment',
             'Courses & Certifications',
             'IT Essentials',
-            'Algorithms, Part I',
-            'ChatGPT for Digital Marketing',
+            'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',
+            'Introduction to Modern AI',
             'Communication & Professional Skills',
             'Fluent in Bangla and English',
             'See professional references'
         ],
-        contains: ['/Md_Foize_Khan_Rion_CV.pdf']
+        contains: ['/Md_Foize_Khan.pdf']
     },
     '/works.html': {
         h1: 1,
@@ -101,7 +101,7 @@ const EXPECTED = {
             'Solvio Ai Hackathon',
             'Beginner Warrior',
             'Arduino Line Follower Robot',
-            'WEBTECH',
+            'Webtech Group 4',
             'HumanAI-Bangla',
             'Bangla E-Commerce Review Sentiment'
         ],
@@ -140,7 +140,7 @@ const EXPECTED = {
             'mailto:munirasirajum@aiub.edu',
             'mailto:hrd@suvastu.com',
             'data-lightbox-src',
-            '/Md_Foize_Khan_Rion_CV.pdf'
+            '/Md_Foize_Khan.pdf'
         ]
     },
     '/linefollower.html': {
